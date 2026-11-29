@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-public-v1",
-  "generated_at": "2026-11-29T12:32:35.215148+00:00",
+  "generated_at": "2026-11-29T12:37:02.191226+00:00",
   "risk_budget": 0.16,
   "gold_status": "unavailable",
   "official": null,
@@ -20,7 +20,7 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-11-29T12:32:35.215148+00:00",
+    "retrieved_at": "2026-11-29T12:37:02.191226+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
