@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-11-29T13:10:09.354670+00:00",
+  "generated_at": "2026-11-29T13:12:03.053050+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -84,7 +84,7 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-11-29T13:10:09.354670+00:00",
+    "retrieved_at": "2026-11-29T13:12:03.053050+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
@@ -2313,7 +2313,7 @@
       "bytes": 1349,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-29T13:10:10.972493+00:00",
+      "retrieved_at": "2026-11-29T13:12:03.396897+00:00",
       "name": "CPIAUCNS"
     },
     {
@@ -2322,7 +2322,7 @@
       "bytes": 34517,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-29T13:10:10.916112+00:00",
+      "retrieved_at": "2026-11-29T13:12:03.374425+00:00",
       "name": "DFF"
     },
     {
@@ -2331,7 +2331,7 @@
       "bytes": 24378,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-29T13:10:10.924705+00:00",
+      "retrieved_at": "2026-11-29T13:12:03.388051+00:00",
       "name": "DGS2"
     },
     {
@@ -2340,14 +2340,14 @@
       "bytes": 24380,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-29T13:10:10.942975+00:00",
+      "retrieved_at": "2026-11-29T13:12:03.378286+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
       "sha256": "443cc0540de0aad1ba6c42293a185e4617e1c91cee056fd99cf1ca6ebddc6a54",
       "bytes": 256331,
-      "https_client": "curl verified HTTPS",
+      "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
       "provider": "GoldPrice.com",
