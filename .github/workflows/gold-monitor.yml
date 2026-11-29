@@ -1,0 +1,51 @@
+name: Refresh gold research monitor
+
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: gold-research-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check timing and unavailable-data handling
+        run: python -m unittest discover -s scripts -p test_gold_model.py -v
+      - name: Refresh public observations
+        env:
+          GOLD_HISTORY_URL: ${{ vars.GOLD_HISTORY_URL }}
+          GOLD_FEED_VALIDATED: ${{ vars.GOLD_FEED_VALIDATED }}
+        run: python scripts/update-gold.py
+      - name: Commit only monitor snapshots
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add gold/data
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git commit -m 'Refresh public gold monitor observations'
+            git push
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Request the existing GitHub Pages build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

@@ -1,0 +1,120 @@
+"""Offline numerical and fail-closed tests. Synthetic prices are never published."""
+import datetime as dt
+import importlib.util
+import math
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import gold_model as model
+
+SPEC = importlib.util.spec_from_file_location('gold_update', Path(__file__).with_name('update-gold.py'))
+update = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(update)
+
+
+def fixture():
+    start = dt.date(2022, 1, 3)
+    dates = [start + dt.timedelta(days=i) for i in range(1500) if (start + dt.timedelta(days=i)).weekday() < 5]
+    prices = {d: 1000 * math.exp(.0003*i + .04*math.sin(i/11)) for i, d in enumerate(dates)}
+    rates = {name: {d: value for d in dates} for name, value in [('DGS2',3.0),('DFF',4.0),('DGS3MO',2.0)]}
+    return prices, rates, dates
+
+
+class ModelChecks(unittest.TestCase):
+    def test_policy_sign_and_units(self):
+        _, rates, dates = fixture()
+        p = model.policy_signal(rates['DGS2'], rates['DFF'], dates[-1])
+        self.assertEqual(p['score'], 1)
+        self.assertAlmostEqual(p['spread_pp'], -1)
+
+    def test_policy_does_not_use_same_day_rates(self):
+        _, rates, dates = fixture()
+        rates['DGS2'][dates[-1]] = 99
+        self.assertAlmostEqual(model.policy_signal(rates['DGS2'],rates['DFF'],dates[-1])['spread_pp'],-1)
+
+    def test_policy_needs_twenty_sessions(self):
+        day = dt.date(2026,11,27)
+        with self.assertRaises(ValueError): model.policy_signal({day:3},{day:4},day)
+
+    def test_stale_policy_is_not_zero(self):
+        _, rates, dates = fixture()
+        with self.assertRaises(ValueError): model.policy_signal(rates['DGS2'],rates['DFF'],dates[-1]+dt.timedelta(days=20))
+
+    def test_allocation_formula_and_cap(self):
+        prices, rates, dates = fixture()
+        result = model.allocation(prices,rates,dates[-1])
+        expected = min(1,((result['momentum_score']+result['policy']['score'])/2)*.16/result['volatility'])
+        self.assertAlmostEqual(result['weight'],expected)
+        self.assertTrue(0 <= result['weight'] <= 1)
+        self.assertAlmostEqual(result['weight']+result['cash_weight'],1)
+
+    def test_future_gold_does_not_change_today(self):
+        prices, rates, dates = fixture()
+        cutoff = dates[-50]
+        before = model.allocation(prices,rates,cutoff)
+        changed = {d:p if d<=cutoff else p*10 for d,p in prices.items()}
+        self.assertEqual(before,model.allocation(changed,rates,cutoff))
+
+    def test_cash_carry_uses_actual_calendar_days(self):
+        prices, rates, dates = fixture()
+        out = model.momentum(prices,rates['DGS3MO'],dates[-1],6)
+        elapsed = (dt.date.fromisoformat(out['end'])-dt.date.fromisoformat(out['start'])).days
+        self.assertAlmostEqual(out['cash_carry'],1.02**(elapsed/365.25)-1,places=12)
+
+    def test_month_end_uses_whole_lookback_month(self):
+        prices,rates,_ = fixture()
+        last = dt.date(2025,2,28)
+        out = model.momentum(prices,rates['DGS3MO'],last,6,month_end=True)
+        self.assertEqual(out['start'],'2024-08-30')
+
+    def test_zero_volatility_is_not_infinite_weight(self):
+        prices,_,_ = fixture()
+        with self.assertRaises(ValueError): model.ewma_volatility({d:1000 for d in prices})
+
+    def test_incomplete_history_is_not_a_bearish_signal(self):
+        _,rates,dates = fixture()
+        with self.assertRaises(ValueError): model.allocation({d:1000+i for i,d in enumerate(dates[-100:])},rates,dates[-1])
+
+    def test_future_or_partial_bar_fails_validation(self):
+        prices,_,dates = fixture()
+        with self.assertRaises(ValueError): model.validate_prices(prices,dates[-1])
+
+    def test_wrong_csv_schema_and_duplicate_dates(self):
+        for raw in [b'date,close\n2026-11-20,100\n',b'date,close_usd_per_troy_oz\n2026-11-20,100\n2026-11-20,101\n']:
+            with self.assertRaises(ValueError): update.csv_series(raw,'close_usd_per_troy_oz',dt.date(2026,11,29),gold=True)
+
+    def test_cpi_missing_year_uses_explicitly_dated_complete_comparison(self):
+        cpi = {dt.date(y,m,1):100+y-2024+m/10 for y in (2024,2025,2026) for m in range(1,13)}
+        del cpi[dt.date(2025,10,1)]
+        cpi = {d:v for d,v in cpi.items() if d<=dt.date(2026,10,1)}
+        now = dt.datetime(2026,11,29,tzinfo=dt.timezone.utc)
+        out = update.inflation_context(cpi,now.date(),now)
+        self.assertEqual(out['reference_month'],'2026-09')
+        self.assertEqual(out['latest_index_reference'],'2026-10')
+        self.assertTrue(out['comparison_gap'])
+        self.assertEqual(out['status'],'available')
+
+    def test_missing_gold_does_not_publish_zero(self):
+        with patch.object(update,'load_rate',side_effect=ValueError('offline')),patch.dict(update.os.environ,{},clear=True):
+            out = update.build(dt.datetime(2026,11,29,tzinfo=dt.timezone.utc))
+        self.assertIsNone(out['official'])
+        self.assertIsNone(out['preview'])
+        self.assertEqual(out['gold_status'],'unavailable')
+        self.assertEqual(len(out['warnings']),4)
+
+    def test_failed_refresh_preserves_last_valid_as_stale(self):
+        with tempfile.TemporaryDirectory() as folder,patch.object(update,'DATA',Path(folder)):
+            previous = {'official':{'weight':.4,'as_of':'2026-10-30'},'preview':{'weight':.5}}
+            (Path(folder)/'snapshot.json').write_text(update.json.dumps(previous))
+            out = {'official':None,'preview':None,'gold_status':'unavailable','gold_message':'missing','sources':[],
+                   'generated_at':'2026-11-29T00:00:00+00:00','warnings':[],'policy':None}
+            update.publish(out)
+            self.assertEqual(out['gold_status'],'stale')
+            self.assertEqual(out['official']['weight'],.4)
+            self.assertEqual(out['official']['as_of'],'2026-10-30')
+
+
+if __name__ == '__main__':
+    unittest.main()

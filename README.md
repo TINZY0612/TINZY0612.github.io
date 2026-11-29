@@ -2,6 +2,14 @@
 
 Website: https://ziyik0612.me
 
+## Gold strategy monitor
+
+[Gold dashboard](https://ziyik0612.me/gold/) accompanies the [gold trading research](https://github.com/TINZY0612/gold-trading-research). It shows public monetary-policy and CPI observations, a policy-spread chart, the paper's historical results and links to the PDF.
+
+The initial release deliberately leaves the combined gold allocation, momentum and historical volatility unavailable while a suitable public daily spot-gold feed is validated. Official reserves are also pending. Missing data are not a zero allocation. The paper's Refinitiv backtest remains separately labelled and there is no forward performance record at launch.
+
+The daily refresh workflow runs at 06:37 UTC. [Dashboard maintenance and source requirements](gold/README.md) document the calculation, freshness checks and deployment.
+
 ## Circle reserve income research
 
 Can public USDC balances and interest-rate disclosures estimate Circle's reserve income before earnings? This project combines on-chain balance data, fund filings and traditional financial analysis to test that hypothesis.
