@@ -82,7 +82,9 @@ function render(data) {
   status.textContent = expired ? 'Snapshot stale' : ready ? 'Signals available' : data.gold_status === 'stale' ? 'Gold data stale' : 'Gold feed pending';
   status.classList.toggle('ready',!!ready);
   $('monitor-title').textContent = ready ? 'Monthly model allocation' : 'Gold allocation unavailable';
-  $('monitor-description').textContent = expired ? 'The published snapshot is over 72 hours old. Current calculations are withheld until refresh succeeds.' : data.gold_message;
+  $('monitor-description').textContent = expired ? 'The published snapshot is over 72 hours old. Current calculations are withheld until refresh succeeds.' :
+    data.gold_status==='available' && !monthMatches ? 'The next monthly decision is awaiting publication. Current allocation is withheld.' :
+    data.gold_status==='available' && !ready ? 'Daily gold observations are stale. Current allocation is withheld.' : data.gold_message;
   $('updated-at').textContent = Number.isFinite(generated) ? new Date(generated).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}) : 'Unavailable';
   $('snapshot-link').href = 'data/snapshot.json';
   if (ready) {
@@ -96,14 +98,19 @@ function render(data) {
     $('preview-date').textContent = preview.as_of;
     $('allocation-note').textContent = official.reconstructed_at_launch ? 'Reconstructed at launch from the last completed month. This is not a forecast recorded before that month began.' : 'Published monthly decision. A daily preview does not change this target.';
     $('momentum-value').textContent = preview.momentum_score.toFixed(1)+' / 1';
-    $('momentum6').textContent = percent(preview.momentum6.excess_return,2)+' above cash';
-    $('momentum12').textContent = percent(preview.momentum12.excess_return,2)+' above cash';
+    $('momentum6').textContent = percent(preview.momentum6.excess_return,2)+' vs cash';
+    $('momentum12').textContent = percent(preview.momentum12.excess_return,2)+' vs cash';
     $('volatility-value').textContent = percent(preview.volatility);
     $('volatility-multiplier').textContent = (data.risk_budget/preview.volatility).toFixed(2)+'×';
   } else {
     for (const id of ['official-weight','cash-weight','preview-weight','official-date','preview-date','holding-month','momentum-value','momentum6','momentum12','volatility-value','volatility-multiplier']) $(id).textContent = 'Unavailable';
     $('official-weight').classList.remove('available');
   }
+  const gold = data.gold_source;
+  $('gold-close').textContent = gold?.latest_close && !expired ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(gold.latest_close) : 'Unavailable';
+  $('gold-close-date').textContent = gold?.as_of || 'Unavailable';
+  $('gold-close-status').textContent = ready ? 'Completed provider daily close · USD per troy ounce' : 'Historical close only while the feed is unavailable or stale';
+  $('forward-note').textContent = data.forward_start ? `Dated signal calculations began ${data.forward_start}. ${data.forward_observations} daily record${data.forward_observations===1?'':'s'} retained. These are model observations, not executed trades or investment returns. The historical backtest below remains separate.` : 'No live gold performance record exists yet. The chart below is the paper’s historical backtest.';
   const p = data.policy;
   if (p && !expired) {
     $('policy-value').textContent = p.score ? 'Supports exposure' : 'No policy support';
@@ -126,7 +133,7 @@ function render(data) {
   $('reserves-value').textContent = 'Not connected';
   policyChart(data.policy_history);
   $('policy-chart-status').textContent = expired ? 'Historical context only. Snapshot is stale.' : `Historical policy component. Latest panel observation: ${p?.as_of || 'unavailable'}.`;
-  $('source-status').textContent = data.warnings?.length ? data.warnings.join('. ')+'.' : 'Macro refresh checks passed. Gold history remains pending until a validated source is connected.';
+  $('source-status').textContent = data.warnings?.length ? data.warnings.join('. ')+'.' : `Gold and macro refresh checks passed. Model version ${data.model_version}.`;
   position();
 }
 
@@ -138,7 +145,7 @@ async function load() {
     const response = await fetch('data/snapshot.json?t='+Date.now(),{cache:'no-store'});
     if (!response.ok) throw new Error('Snapshot not found');
     const data = await response.json();
-    if (data.schema !== 'ziyik.gold-monitor/v1' || data.model_version !== 'gold-public-v1') throw new Error('Snapshot version is unsupported');
+    if (data.schema !== 'ziyik.gold-monitor/v1' || data.model_version !== 'gold-goldprice-v1') throw new Error('Snapshot version is unsupported');
     render(data);
     $('refresh-message').textContent = 'Published snapshot loaded. Source dates are shown with each reading.';
   } catch (error) {
@@ -150,6 +157,7 @@ async function load() {
     $('monitor-description').textContent = 'The published snapshot could not be loaded. No current allocation is available.';
     for (const id of ['official-weight','cash-weight','preview-weight','official-date','preview-date','holding-month','momentum-value','momentum6','momentum12','volatility-value','volatility-multiplier','policy-value','policy-spread','policy-score','inflation-value','inflation-acceleration']) $(id).textContent = 'Unavailable';
     $('official-weight').classList.remove('available');
+    $('gold-close').textContent = 'Unavailable';
     $('policy-chart-status').textContent = 'Historical context only. The snapshot could not be reloaded.';
     $('refresh-message').textContent = 'Snapshot unavailable. Try reloading later.';
     position();

@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import gold_model as model
+import gold_feed
 
 SPEC = importlib.util.spec_from_file_location('gold_update', Path(__file__).with_name('update-gold.py'))
 update = importlib.util.module_from_spec(SPEC)
@@ -97,16 +98,16 @@ class ModelChecks(unittest.TestCase):
         self.assertEqual(out['status'],'available')
 
     def test_missing_gold_does_not_publish_zero(self):
-        with patch.object(update,'load_rate',side_effect=ValueError('offline')),patch.dict(update.os.environ,{},clear=True):
+        with patch.object(update,'load_rate',side_effect=ValueError('offline')),patch.object(update,'load_history',side_effect=ValueError('offline')):
             out = update.build(dt.datetime(2026,11,29,tzinfo=dt.timezone.utc))
         self.assertIsNone(out['official'])
         self.assertIsNone(out['preview'])
         self.assertEqual(out['gold_status'],'unavailable')
-        self.assertEqual(len(out['warnings']),4)
+        self.assertEqual(len(out['warnings']),5)
 
     def test_failed_refresh_preserves_last_valid_as_stale(self):
         with tempfile.TemporaryDirectory() as folder,patch.object(update,'DATA',Path(folder)):
-            previous = {'official':{'weight':.4,'as_of':'2026-10-30'},'preview':{'weight':.5}}
+            previous = {'model_version':model.VERSION,'official':{'weight':.4,'as_of':'2026-10-30'},'preview':{'weight':.5}}
             (Path(folder)/'snapshot.json').write_text(update.json.dumps(previous))
             out = {'official':None,'preview':None,'gold_status':'unavailable','gold_message':'missing','sources':[],
                    'generated_at':'2026-11-29T00:00:00+00:00','warnings':[],'policy':None}
@@ -114,6 +115,55 @@ class ModelChecks(unittest.TestCase):
             self.assertEqual(out['gold_status'],'stale')
             self.assertEqual(out['official']['weight'],.4)
             self.assertEqual(out['official']['as_of'],'2026-10-30')
+
+    def test_feed_drops_weekends_without_filling_missing_days(self):
+        prices,_,dates=fixture()
+        rows=['date,close_usd_per_troy_oz']+[f'{d.isoformat()},{v}' for d,v in prices.items()]
+        saturday=dt.date(2022,1,8)
+        rows.append(f'{saturday.isoformat()},1000')
+        rows.append('# Source: GoldPrice.com. License: CC BY 4.0')
+        parsed,skipped=gold_feed.parse_history('\n'.join(rows).encode(),dates[-1]+dt.timedelta(days=1))
+        self.assertEqual(parsed,prices)
+        self.assertEqual(skipped['weekend_rows'],1)
+        self.assertNotIn(saturday,parsed)
+
+    def test_feed_requires_attribution_and_unique_dates(self):
+        raw=b'date,close_usd_per_troy_oz\n2026-11-27,3652\n'
+        with self.assertRaisesRegex(ValueError,'attribution'):
+            gold_feed.parse_history(raw,dt.date(2026,11,29))
+        raw+=b'2026-11-27,3653\n# GoldPrice.com CC BY 4.0\n'
+        with self.assertRaisesRegex(ValueError,'Duplicate'):
+            gold_feed.parse_history(raw,dt.date(2026,11,29))
+
+    def test_first_real_signal_is_recorded_and_monthly_decision_is_frozen(self):
+        prices,rates,dates=fixture()
+        today=dates[-1]+dt.timedelta(days=1)
+        now=dt.datetime.combine(today,dt.time(8),dt.timezone.utc)
+        def rate(name,unused):
+            if name=='CPIAUCNS':raise ValueError('not part of this test')
+            return name,rates[name],{'name':name,'sha256':'test'}
+        with tempfile.TemporaryDirectory() as folder,patch.object(update,'DATA',Path(folder)),patch.object(update,'load_rate',side_effect=rate),patch.object(update,'load_history',return_value=(prices,{'name':'gold_daily','sha256':'test'})):
+            first=update.build(now)
+            self.assertEqual(first['gold_status'],'available')
+            update.publish(first)
+            self.assertEqual(first['forward_observations'],1)
+            self.assertTrue(first['official']['reconstructed_at_launch'])
+            frozen=first['official'].copy()
+            with patch.object(update,'allocation',side_effect=lambda *args,**kwargs:dict(frozen,weight=.99)):
+                second=update.build(now+dt.timedelta(hours=1))
+            self.assertEqual(second['official'],frozen)
+            update.publish(second)
+            self.assertEqual(second['forward_observations'],1)
+
+    def test_an_old_model_version_is_not_reused_as_current_history(self):
+        with tempfile.TemporaryDirectory() as folder,patch.object(update,'DATA',Path(folder)):
+            previous={'model_version':'another-provider','official':{'weight':.4}}
+            (Path(folder)/'snapshot.json').write_text(update.json.dumps(previous))
+            out={'official':None,'gold_status':'unavailable','sources':[],
+                 'generated_at':'2026-11-29T00:00:00+00:00','policy':None,'warnings':[]}
+            update.publish(out)
+            self.assertIsNone(out['official'])
+            self.assertEqual(out['gold_status'],'unavailable')
 
 
 if __name__ == '__main__':

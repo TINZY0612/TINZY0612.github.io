@@ -27,9 +27,6 @@ jobs:
       - name: Check timing and unavailable-data handling
         run: python -m unittest discover -s scripts -p test_gold_model.py -v
       - name: Refresh public observations
-        env:
-          GOLD_HISTORY_URL: ${{ vars.GOLD_HISTORY_URL }}
-          GOLD_FEED_VALIDATED: ${{ vars.GOLD_FEED_VALIDATED }}
         run: python scripts/update-gold.py
       - name: Commit only monitor snapshots
         id: commit

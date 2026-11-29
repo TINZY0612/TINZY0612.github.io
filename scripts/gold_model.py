@@ -8,7 +8,7 @@ import calendar
 import datetime as dt
 import math
 
-VERSION = "gold-public-v1"
+VERSION = "gold-goldprice-v1"
 RISK_BUDGET = 0.16
 
 

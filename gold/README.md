@@ -2,28 +2,36 @@
 
 Public route: https://ziyik0612.me/gold/
 
-The initial public release shows observed Federal Reserve policy rates, a historical policy-spread chart, published CPI context and the original research results. Daily spot-gold history and the official-reserves feed remain unconnected. Gold weights, momentum and EWMA volatility are explicitly unavailable. Unavailable does not mean zero allocation.
+The dashboard calculates six and twelve month gold momentum above Treasury bill carry, daily-return EWMA volatility, a twenty-session policy spread, an official monthly gold weight and a daily preview. The risk budget is 16% and exposure is capped at 100%, with no short positions. Inflation is context. Official reserves remain unconnected and do not enter this rule.
 
-The original paper is based on Refinitiv spot gold. Its 0.752 Sharpe is not a result from this public-data monitor. There is no forward trading track record at launch.
+The original paper is based on Refinitiv spot gold. Its 0.752 Sharpe is not a result from this public-data implementation. Dated model calculations begin on 29 November 2026. There is no executed-trade or forward investment-return track record at connection.
 
-## Refresh
+## Gold source
 
-`python scripts/update-gold.py` uses only the Python standard library. It fetches separate FRED CSV responses for DGS2, DFF, DGS3MO and CPIAUCNS, validates their schemas and dates, and atomically replaces `gold/data/snapshot.json`. Source URLs and response SHA-256 hashes are recorded. `refresh-status.json` reports collector status separately from model availability.
+Gold data: [GoldPrice.com](https://www.goldprice.com/gold-price-history). The public CSV needs no account or API key. The provider labels it as nominal USD per troy ounce daily closes, identifies Metals.dev for post-2014 observations, and states CC BY 4.0 with attribution in the CSV. The exact fixing clock is not disclosed. It is an indicative reference series, not an executable quote or an identical replacement for Refinitiv.
 
-The GitHub Actions workflow runs daily at 06:37 UTC. Publication depends on successful Pages deployment. Scheduled runs can be delayed. The browser withholds current readings when the published snapshot is older than 72 hours. Independent source freshness limits still apply. Retained historical policy-chart observations are labelled as historical when a snapshot is stale.
+`scripts/gold_feed.py` downloads the CSV, checks its schema and attribution marker, rejects duplicate or invalid prices, excludes the current UTC date and weekend rows, and uses observations from 2015 onward. It never fills missing days. Coverage, freshness and extreme-move checks must pass before the calculator runs. The bulk gold history is not committed or re-served by this website.
 
-The workflow is intentionally successful when gold is unconnected and macro refresh succeeds. This is not evidence that the gold model ran. Read `gold_status` and the warnings. A complete macro download failure fails the scheduled job after writing its status and does not deploy a misleading fresh snapshot.
+The [source acceptance comparison](data/feed-validation.json) reports 732 shared daily observations and 34 shared month-end decisions against the private research source. Momentum scores agreed at every checked month end. Average absolute target differences were 1.37 percentage points, with a maximum of 7.79 points. Daily return correlation was 0.834, reflecting different daily observations. This operational comparison is not an untouched test or a new trading-performance backtest.
 
-## Connect a validated gold feed
+## Refresh and records
 
-Before enabling a feed, record its source, public display and derived-data permissions, close convention, USD per troy ounce units, daily coverage, missing-day treatment and comparison with the original source. Rerun and label the public-data backtest separately. Do not upload licensed raw observations into this site.
+Run `python scripts/update-gold.py`. FRED supplies separate CSV responses for DGS2, DFF, DGS3MO and CPIAUCNS. The gold CSV and macro responses are validated, deterministic signals are calculated, and `gold/data/snapshot.json` is replaced atomically. Source URLs, date coverage and SHA-256 hashes are retained. `refresh-status.json` reports the collector's status separately from gold-model availability.
 
-The optional environment variable `GOLD_HISTORY_URL` accepts a public HTTPS CSV with exactly documented fields `date,close_usd_per_troy_oz`. No credentials or query tokens are accepted. An explicit `GOLD_FEED_VALIDATED=true` enables it only after the review above. No gold feed is configured by this release. Repository variables for these names are read by the workflow. Future keyed APIs need a server-side secret and a dedicated adapter; never put a key in a URL, browser code or committed file.
+The script uses the Python standard library. If Python's local TLS trust path fails certificate validation, `gold_http.py` can use the installed curl client's normal certificate verification. Certificate and hostname validation remain enabled. Windows includes curl, as does the Ubuntu Actions runner. No credentials are required and no insecure TLS option is used.
 
-The calculator preserves the 16% budget, six/twelve month excess-return scores, twenty Treasury-session policy spread and EWMA centre of mass 60. Monthly decisions are frozen after first publication. Decisions reconstructed at launch are labelled. Daily previews are not daily executions. The allocation comparator stays in the visitor's browser.
+The GitHub Actions workflow runs daily at 06:37 UTC, equivalent to 14:37 in Hong Kong and Malaysia. The first verified run after connection must succeed on the remote runner, not just on the laptop. Scheduled jobs can be delayed.
+
+Official monthly decisions are recorded under `data/decisions/gold-goldprice-v1` and frozen after their first recorded calculation. The launch decision is reconstructed from the previous completed month and is labelled. First observed daily calculations are retained under `data/observations/gold-goldprice-v1` without overwriting an earlier same-day record. These records are model calculations, not execution records or returns.
+
+The browser withholds current allocations if the snapshot is older than 72 hours, the daily gold input is too old, or the holding month has rolled forward without a new decision. Independent macro freshness checks also apply. A failed core input never becomes zero allocation. The last valid gold calculation is retained only as stale history after a failed refresh, with its original date. A decision from another model/source version is never reused.
+
+The visitor's allocation comparator stays in the browser and is not submitted or saved. Reloading reads the published snapshot. It does not place orders or refresh a broker connection.
 
 ## Verify
 
-Run `python -m unittest discover -s scripts -p test_gold_model.py -v` and `node --check gold/dashboard.js`. Tests cover prior-date information, incomplete and stale inputs, calendar carry, month-end boundaries, sizing caps, CSV validation and stale-last-good handling. Synthetic test prices are not published as market history.
+Run `python -m unittest discover -s scripts -p test_gold_model.py -v` and `node --check gold/dashboard.js`.
 
-The displayed historical table and figure reproduce the public [gold research release](https://github.com/TINZY0612/gold-trading-research). Research code, assumptions, statistical tests and source limitations remain there. The current website changes do not revise the paper.
+The tests cover timing, calendar carry, month-end boundaries, sizing caps, missing and stale inputs, attribution/schema checks, weekend exclusion, source-version separation, immutable records and monthly decision freezing. Synthetic test prices never appear as market data. The EWMA recurrence was checked against the original pandas implementation with zero numerical difference on the verification fixture.
+
+The historical table, figure and unchanged PDF reproduce the public [gold research release](https://github.com/TINZY0612/gold-trading-research). Detailed research assumptions and statistical results remain there.

@@ -1,0 +1,38 @@
+{
+  "audited_at": "2026-11-29T12:55:12.848404+00:00",
+  "source": {
+    "url": "https://www.goldprice.com/gold-price-history.csv",
+    "sha256": "443cc0540de0aad1ba6c42293a185e4617e1c91cee056fd99cf1ca6ebddc6a54",
+    "bytes": 256331,
+    "https_client": "curl verified HTTPS"
+  },
+  "source_page": "https://www.goldprice.com/gold-price-history",
+  "licence_statement": "Provider CSV states CC BY 4.0 with GoldPrice.com attribution",
+  "series_definition": "Provider date-labelled nominal USD per troy ounce daily close. Page identifies Metals.dev for post-2014 rows. Exact fixing clock is not disclosed.",
+  "calendar": "Completed date labels only, Monday to Friday. Weekend rows excluded, no gap filling.",
+  "first": "2015-01-02",
+  "latest": "2026-11-27",
+  "calculation_rows": 2991,
+  "weekend_rows_excluded_from_full_download": 60,
+  "source_coverage_max_calendar_gap": 6,
+  "comparison": {
+    "first": "2024-01-02",
+    "last": "2026-11-20",
+    "shared_observations": 732,
+    "median_abs_price_difference_pct": 0.23179371885348465,
+    "p95_abs_price_difference_pct": 1.2292785430772724,
+    "max_abs_price_difference_pct": 2.50950771288434,
+    "daily_return_correlation": 0.8340233815763197,
+    "monthly_origins": 34,
+    "momentum_score_agreement": 1,
+    "mean_abs_target_difference_pp": 1.3675047486300036,
+    "max_abs_target_difference_pp": 7.786564415156228
+  },
+  "limitations": [
+    "Independent close conventions create different daily returns and allocations.",
+    "The paper performance is not reused as a public-feed backtest.",
+    "A free indicative feed has no service-level guarantee.",
+    "Public snapshots contain derived signals, not the raw gold history."
+  ],
+  "scope": "Operational source comparison, not a performance backtest or an untouched statistical evaluation."
+}

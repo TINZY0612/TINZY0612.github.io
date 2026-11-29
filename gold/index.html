@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ziyik0612.me/gold/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
-<link rel="stylesheet" href="dashboard.css?v=gold-v1">
+<link rel="stylesheet" href="dashboard.css?v=gold-v2">
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/site-topbar.css?v=20261122">
 <link rel="stylesheet" href="/assets/site-typography.css">
 <link rel="stylesheet" href="/assets/site-accessibility.css">
-<script src="dashboard.js?v=gold-v1" defer></script>
+<script src="dashboard.js?v=gold-v2" defer></script>
 </head>
 <body class="site-gold-page" data-page-navigation="custom">
 <a class="skip-link" href="#main-content">Skip to gold monitor</a>
@@ -55,11 +55,12 @@
   </aside>
 </section>
 <nav class="page-nav" aria-label="Gold page sections"><a href="#monitor">Allocation</a><a href="#factors">Five factors</a><a href="#historical">Historical results</a><a href="#method">The rule</a><a href="#sources">Sources</a></nav>
-<noscript><p class="noscript">JavaScript is needed to load current observations and the interactive comparison. No live gold allocation is available in this initial release. The historical table and paper below remain readable.</p></noscript>
+<noscript><p class="noscript">JavaScript loads the latest allocation and interactive comparison. You can also <a href="data/snapshot.json">read the dated signal snapshot</a>. The historical table and paper below remain readable.</p></noscript>
 
 <section id="monitor" aria-labelledby="monitor-heading">
   <div class="section-head"><div><p class="eyebrow">Allocation monitor</p><h2 id="monitor-heading">The current<br>model view.</h2></div><button class="button" id="reload" type="button">Reload snapshot</button></div>
-  <div class="state-banner" role="status"><div><strong id="monitor-title">Gold allocation unavailable</strong><p id="monitor-description">A validated daily spot-gold history feed is not connected.</p></div><span class="status-tag" id="feed-status">Gold feed pending</span></div>
+  <div class="state-banner" role="status"><div><strong id="monitor-title">Loading gold allocation</strong><p id="monitor-description">Checking the latest published gold and rate observations.</p></div><span class="status-tag" id="feed-status">Loading snapshot</span></div>
+  <p class="section-note"><strong id="gold-close">Loading</strong> per troy ounce · <span id="gold-close-date">Loading</span><br><span id="gold-close-status">Completed provider daily close · USD per troy ounce</span> · <a href="https://www.goldprice.com/gold-price-history">Gold data: GoldPrice.com</a></p>
   <div class="allocation-grid">
     <div class="allocation-main"><p class="allocation-label">Official monthly target · percentage in gold</p><p class="allocation-value" id="official-weight">Unavailable</p><p id="allocation-note">Missing data are not a zero allocation or an instruction to sell.</p></div>
     <div class="allocation-side"><dl><div><dt>Treasury bill allocation</dt><dd id="cash-weight">Unavailable</dd></div><div><dt>Holding month</dt><dd id="holding-month">Unavailable</dd></div><div><dt>Daily preview · gold</dt><dd id="preview-weight">Unavailable</dd></div></dl><p>The monthly target stays fixed between scheduled decisions. The daily preview is a calculation for the next rebalance, not a separate daily trading strategy.</p></div>
@@ -83,7 +84,7 @@
     <article class="factor"><p class="factor-kicker">Research context</p><h3>Official reserves</h3><p class="factor-value" id="reserves-value">Not connected</p><p>The paper tests twelve-month changes in reported world official gold holdings, with an assumed three reference-month lag.</p><p>Holdings changes are not a direct measure of purchases. No current reserve reading is published until the feed and its reporting dates are validated.</p></article>
   </div>
   <div class="chart-box"><div class="chart-head"><h3>The policy spread over time</h3><p class="chart-key">Twenty-session spread · percentage points</p></div><div class="chart" id="policy-chart">Policy history is loading.</div><p class="chart-caption">Below zero, the policy component scores one. Above or at zero, it scores zero. Policy alone does not determine the gold allocation.</p><p class="chart-caption" id="policy-chart-status"></p><a id="policy-download" href="#sources" download="gold_policy_spread.csv" hidden>Download displayed policy series</a></div>
-  <div class="empty-chart"><h3>Forward performance starts with valid signals.</h3><p>No live gold performance record exists yet. The chart below is the paper’s historical backtest, not a track record earned since this dashboard launched.</p></div>
+  <div class="empty-chart"><h3>The dated signal record</h3><p id="forward-note">Signal records begin when the public feed is connected. The historical backtest below remains separate.</p></div>
 </section>
 
 <section id="historical" aria-labelledby="historical-heading">
@@ -106,13 +107,13 @@
     <article><h3>Volatility changes the position</h3><p>The 16% reference risk budget stays fixed in this model version. Estimated volatility changes with daily returns. EWMA uses centre of mass 60, at least 63 returns and an unbiased standard deviation, annualised with 252 sessions.</p></article>
     <article><h3>Monthly decisions stay distinct</h3><p>The official rule checks completed month-end signals. The backtest executes at the next close and holds Treasury bills with the remaining wealth. Daily preview weights are informational. This dashboard does not place orders.</p></article>
   </div>
-  <details><summary>Example, timing and model boundaries</summary><p>If momentum scores one, policy scores zero and estimated volatility is 20%, the target gold weight is 40%: (1 + 0) ÷ 2 × 16% ÷ 20%. This is an illustration, not a current signal.</p><p>Rate inputs use a prior-business-day cutoff. The public feed will require completed daily bars with a documented closing time, consistent spot-gold units and sufficient lookback history. Official monthly decisions are frozen after first publication. A decision reconstructed on launch is labelled as such.</p><p>The public-data implementation is a separate model version. It cannot inherit the paper’s Sharpe ratio without a new backtest. The 16% budget does not guarantee realised portfolio volatility. Option-implied volatility, short selling and additional predictors are outside this selected rule.</p></details>
+  <details><summary>Example, timing and model boundaries</summary><p>If momentum scores one, policy scores zero and estimated volatility is 20%, the target gold weight is 40%: (1 + 0) ÷ 2 × 16% ÷ 20%. This is an illustration, not a current signal.</p><p>Rate inputs use a prior-business-day cutoff. GoldPrice.com supplies date-labelled daily closes in USD per troy ounce. The provider does not disclose an exact fixing clock. The calculator excludes the current UTC date and all weekend rows, uses history from 2015, and does not fill missing observations. Official monthly decisions are frozen after first publication. The first decision is reconstructed and labelled.</p><p>The public-data implementation is a separate model version. It cannot inherit the paper’s Sharpe ratio without a new backtest. The 16% budget does not guarantee realised portfolio volatility. Option-implied volatility, short selling and additional predictors are outside this selected rule.</p></details>
 </section>
 
 <section id="sources" aria-labelledby="sources-heading">
   <p class="eyebrow">Sources and update status</p><h2 id="sources-heading">Check the evidence.</h2>
   <div class="source-grid">
-    <article><h3>Gold history · pending</h3><p>A suitable public spot-gold history feed is still being validated. Until it passes coverage, closing-time, consistency and display checks, momentum, volatility and the combined allocation remain unavailable.</p></article>
+    <article><h3>Gold history · connected</h3><p>GoldPrice.com’s daily CSV needs no account or key. Its post-2014 closes are sourced from Metals.dev. The CSV states CC BY 4.0 with attribution. These are indicative daily prices, with a different close convention from the paper’s Refinitiv series.</p><p>Across 34 shared month ends from 2024 through October 2026, momentum scores agreed in every comparison. Target weights differed by an average absolute 1.37 percentage points. Daily returns differ more because the observation times differ.</p><a href="https://www.goldprice.com/gold-price-history">Gold data: GoldPrice.com</a> · <a href="data/feed-validation.json">Read the source comparison</a></article>
     <article><h3>Rates · public Federal Reserve data</h3><p>Daily two-year Treasury yield, effective federal funds rate and three-month Treasury yield. FRED supplies the observations, with source dates preserved.</p><a href="https://fred.stlouisfed.org/series/DGS2">Two-year Treasury</a> · <a href="https://fred.stlouisfed.org/series/DFF">Federal funds</a> · <a href="https://fred.stlouisfed.org/series/DGS3MO">Three-month Treasury</a></article>
     <article><h3>Inflation · BLS via FRED</h3><p>All-items US CPI, not seasonally adjusted. This is a published current-vintage context reading. Its reference month is kept separate from this dashboard’s retrieval time.</p><a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI observations and BLS source</a></article>
     <article><h3>Official reserves · pending</h3><p>The original research uses IMF world official holdings. World Gold Council files are a potential public alternative, with different aggregation and reporting checks required before connection.</p><a href="https://www.gold.org/goldhub/data/gold-reserves-by-country">WGC reserve reports</a></article>

@@ -1,11 +1,75 @@
 {
   "schema": "ziyik.gold-monitor/v1",
-  "model_version": "gold-public-v1",
-  "generated_at": "2026-11-29T12:37:02.191226+00:00",
+  "model_version": "gold-goldprice-v1",
+  "generated_at": "2026-11-29T12:58:57.719310+00:00",
   "risk_budget": 0.16,
-  "gold_status": "unavailable",
-  "official": null,
-  "preview": null,
+  "gold_status": "available",
+  "official": {
+    "as_of": "2026-10-30",
+    "weight": 0.0,
+    "cash_weight": 1.0,
+    "momentum6": {
+      "score": 0,
+      "excess_return": -0.17899509535642288,
+      "gold_return": -0.1595422164875796,
+      "cash_carry": 0.019452878868843282,
+      "start": "2026-04-30",
+      "end": "2026-10-30"
+    },
+    "momentum12": {
+      "score": 0,
+      "excess_return": -0.07197876010590087,
+      "gold_return": -0.03386638414558141,
+      "cash_carry": 0.03811237596031947,
+      "start": "2025-10-31",
+      "end": "2026-10-30"
+    },
+    "momentum_score": 0.0,
+    "volatility": 0.2440402790892373,
+    "policy": {
+      "score": 0,
+      "spread_pp": 0.8725000000000002,
+      "as_of": "2026-10-29",
+      "rate_cutoff": "2026-10-29",
+      "yield2": 4.61,
+      "funds": 3.88
+    },
+    "risk_budget": 0.16,
+    "holding_month": "2026-11",
+    "reconstructed_at_launch": true
+  },
+  "preview": {
+    "as_of": "2026-11-27",
+    "weight": 0.0,
+    "cash_weight": 1.0,
+    "momentum6": {
+      "score": 0,
+      "excess_return": -0.2003773361085771,
+      "gold_return": -0.18038001669613923,
+      "cash_carry": 0.019997319412437875,
+      "start": "2026-05-27",
+      "end": "2026-11-27"
+    },
+    "momentum12": {
+      "score": 0,
+      "excess_return": -0.1592429111545265,
+      "gold_return": -0.12075855511019629,
+      "cash_carry": 0.038484356044330204,
+      "start": "2025-11-27",
+      "end": "2026-11-27"
+    },
+    "momentum_score": 0.0,
+    "volatility": 0.2646204627652801,
+    "policy": {
+      "score": 0,
+      "spread_pp": 0.7855000000000001,
+      "as_of": "2026-11-25",
+      "rate_cutoff": "2026-11-26",
+      "yield2": 4.61,
+      "funds": 3.88
+    },
+    "risk_budget": 0.16
+  },
   "policy": {
     "status": "available",
     "score": 0,
@@ -20,7 +84,7 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-11-29T12:37:02.191226+00:00",
+    "retrieved_at": "2026-11-29T12:58:57.719310+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
@@ -2233,34 +2297,70 @@
     "value": null,
     "note": "Official holdings feed is not connected. Excluded from the selected allocation rule."
   },
-  "gold_message": "A validated daily spot-gold history feed is not connected.",
+  "gold_message": "Calculated from completed GoldPrice.com daily observations.",
+  "gold_source": {
+    "id": "goldprice-metalsdev-daily",
+    "name": "GoldPrice.com",
+    "url": "https://www.goldprice.com/gold-price-history",
+    "attribution": "Gold data: GoldPrice.com",
+    "latest_close": 3652.325,
+    "as_of": "2026-11-27"
+  },
   "sources": [
     {
       "name": "CPIAUCNS",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=2021-01-01",
       "sha256": "0072137f6daca59e384359a751dd5fa4cf4b63b8a7529a93df92457e38475f80",
-      "bytes": 1349
+      "bytes": 1349,
+      "https_client": "Python verified HTTPS"
     },
     {
       "name": "DFF",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2021-01-01",
       "sha256": "6a33c69c8402142d544e52fb1069fedc5592fd8ff15bde264649aee16f7410dc",
-      "bytes": 34517
+      "bytes": 34517,
+      "https_client": "Python verified HTTPS"
     },
     {
       "name": "DGS2",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-01",
       "sha256": "5fe558a0503a8f9f4b9901b0894fd725f440002cf15b4dc9d9672c186d9bac3a",
-      "bytes": 24378
+      "bytes": 24378,
+      "https_client": "Python verified HTTPS"
     },
     {
       "name": "DGS3MO",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-01",
       "sha256": "dbfe36d37c41869164075c300d858ebcdcd4110e1c99b527d5bdbb6eb9f849bf",
-      "bytes": 24380
+      "bytes": 24380,
+      "https_client": "Python verified HTTPS"
+    },
+    {
+      "url": "https://www.goldprice.com/gold-price-history.csv",
+      "sha256": "443cc0540de0aad1ba6c42293a185e4617e1c91cee056fd99cf1ca6ebddc6a54",
+      "bytes": 256331,
+      "https_client": "curl verified HTTPS",
+      "name": "gold_daily",
+      "source_id": "goldprice-metalsdev-daily",
+      "provider": "GoldPrice.com",
+      "attribution": "Gold data: GoldPrice.com",
+      "source_page": "https://www.goldprice.com/gold-price-history",
+      "provider_stated_licence": "CC BY 4.0",
+      "units": "USD per troy ounce",
+      "first_observation": "2015-01-02",
+      "latest_observation": "2026-11-27",
+      "observations": 2991,
+      "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
+      "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
+      "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
+      "excluded": {
+        "weekend_rows": 60,
+        "open_or_future_rows": 0,
+        "pre_2015_rows": 11748
+      }
     }
   ],
   "warnings": [],
-  "forward_start": null,
-  "forward_observations": 0
+  "forward_start": "2026-11-29",
+  "forward_observations": 1
 }

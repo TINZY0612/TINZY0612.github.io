@@ -1,37 +1,26 @@
 """Publish public macro observations and validated gold model snapshots.
 
 Missing gold history is an explicit unavailable state, never a zero allocation.
-Optional gold CSV configuration is deliberately off until a feed has passed
-coverage, close-definition, comparison and public-display checks. TLS validation
-is always enabled. API keys must not be placed in CSV URLs or public files.
+GoldPrice.com is the accepted daily feed. Its declared attribution is retained
+and the raw gold history is not republished. TLS verification is always enabled.
 """
 import calendar
 import concurrent.futures
 import csv
 import datetime as dt
-import hashlib
 import io
 import json
 import math
 import os
 from pathlib import Path
 import urllib.parse
-import urllib.request
 
 from gold_model import VERSION, allocation, asof, policy_signal, validate_prices
+from gold_feed import SOURCE_ID, SOURCE_PAGE, load_history
+from gold_http import fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "gold/data"
-MAX_BYTES = 4 * 1024 * 1024
-
-
-def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "ZiYik-Gold-Research/1.0"})
-    with urllib.request.urlopen(request, timeout=35) as response:
-        raw = response.read(MAX_BYTES + 1)
-    if len(raw) > MAX_BYTES:
-        raise ValueError("Source exceeded the response size limit")
-    return raw, {"url": url, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
 
 
 def csv_series(raw, column, today, gold=False):
@@ -108,6 +97,8 @@ def build(now=None):
         "reserves": {"status": "not_connected", "value": None,
             "note": "Official holdings feed is not connected. Excluded from the selected allocation rule."},
         "gold_message": "A validated daily spot-gold history feed is not connected.",
+        "gold_source": {"id": SOURCE_ID, "name": "GoldPrice.com", "url": SOURCE_PAGE,
+            "attribution": "Gold data: GoldPrice.com", "latest_close": None, "as_of": None},
         "sources": sources, "warnings": failures,
         "forward_start": None, "forward_observations": 0}
     if "DGS2" in rates and "DFF" in rates:
@@ -132,43 +123,38 @@ def build(now=None):
             result["inflation"] = inflation_context(cpi,today,now)
         except (ValueError, KeyError, ZeroDivisionError):
             result["warnings"].append("CPI comparison history is incomplete")
-    url = os.environ.get("GOLD_HISTORY_URL", "")
-    validated = os.environ.get("GOLD_FEED_VALIDATED") == "true"
-    if url and validated:
-        try:
-            parsed = urllib.parse.urlsplit(url)
-            if parsed.scheme != "https" or parsed.username or parsed.password or parsed.query:
-                raise ValueError("Gold source must be a public HTTPS CSV without credentials or query tokens")
-            raw, source = fetch(url)
-            prices = csv_series(raw, "close_usd_per_troy_oz", today, gold=True)
-            validate_prices(prices, today)
-            if any(k not in rates for k in ("DGS2", "DFF", "DGS3MO")):
-                raise ValueError("Core rate inputs are unavailable")
-            latest = max(prices)
-            preview = allocation(prices, rates, latest)
-            previous_end = today.replace(day=1) - dt.timedelta(days=1)
-            official_date, _ = asof(prices, previous_end)
-            if (previous_end - official_date).days > 7:
-                raise ValueError("Completed month-end close is missing")
-            official = allocation(prices, rates, official_date, month_end=True)
-            # Preserve a published official decision instead of revising it
-            # when the provider later changes its historical data.
-            decision_path = DATA / "decisions" / (previous_end.strftime("%Y-%m") + ".json")
-            if decision_path.exists():
-                frozen = json.loads(decision_path.read_text(encoding="utf-8"))
-                if frozen.get("model_version") == VERSION:
-                    official = frozen["decision"]
-            official["holding_month"] = today.strftime("%Y-%m")
-            if "reconstructed_at_launch" not in official:
-                official["reconstructed_at_launch"] = not any((DATA / "decisions").glob("*.json"))
-            result.update(gold_status="available", gold_message="Validated completed daily spot-gold bars.",
-                          official=official, preview=preview)
-            result["sources"].append(dict(name="gold_daily", **source))
-        except Exception:
-            result["warnings"].append("Gold source or calculation failed validation. No allocation was published.")
-            result["gold_message"] = "The daily gold feed did not pass the latest coverage or validation checks."
-    elif url:
-        result["gold_message"] = "Daily gold history is configured but has not passed feed validation."
+    try:
+        prices, source = load_history(today)
+        if any(k not in rates for k in ("DGS2", "DFF", "DGS3MO")):
+            raise ValueError("Core rate inputs are unavailable")
+        latest = max(prices)
+        preview = allocation(prices, rates, latest)
+        previous_end = today.replace(day=1) - dt.timedelta(days=1)
+        official_date, _ = asof(prices, previous_end)
+        if (previous_end - official_date).days > 7:
+            raise ValueError("Completed month-end close is missing")
+        official = allocation(prices, rates, official_date, month_end=True)
+        # Preserve a published official decision instead of revising it
+        # when the provider later changes its historical data.
+        decision_folder = DATA / "decisions" / VERSION
+        decision_path = decision_folder / (previous_end.strftime("%Y-%m") + ".json")
+        if decision_path.exists():
+            frozen = json.loads(decision_path.read_text(encoding="utf-8"))
+            if frozen.get("model_version") == VERSION:
+                official = frozen["decision"]
+        official["holding_month"] = today.strftime("%Y-%m")
+        if "reconstructed_at_launch" not in official:
+            official["reconstructed_at_launch"] = not any(decision_folder.glob("*.json"))
+        result.update(gold_status="available", gold_message="Calculated from completed GoldPrice.com daily observations.",
+                      official=official, preview=preview)
+        result["gold_source"].update(latest_close=prices[latest], as_of=latest.isoformat())
+        result["sources"].append(source)
+    except Exception as exc:
+        # Bounded, non-sensitive diagnostic categories. Never expose request
+        # headers or provider credentials in the public snapshot.
+        reason = str(exc) if isinstance(exc,ValueError) else "HTTPS download failed"
+        result["warnings"].append("Gold feed unavailable: " + reason)
+        result["gold_message"] = "Gold source or calculation failed validation. Current allocations are withheld."
     return result
 
 
@@ -177,19 +163,30 @@ def publish(result):
     last_path = DATA / "snapshot.json"
     if last_path.exists() and result["official"] is None:
         prior = json.loads(last_path.read_text(encoding="utf-8"))
-        if prior.get("official") is not None:
+        if prior.get("official") is not None and prior.get("model_version")==VERSION:
             result.update(official=prior["official"], preview=prior.get("preview"), gold_status="stale",
                           gold_message="Last valid gold calculation retained. Refresh failed, so this is not a current signal.")
+            result["gold_source"] = prior.get("gold_source",result.get("gold_source"))
     # Archive first observed inputs separately from a reconstructed backtest.
     # No forward performance exists until a valid model can begin tracking.
     if result["gold_status"] == "available":
-        folder = DATA / "decisions"
-        folder.mkdir(exist_ok=True)
+        folder = DATA / "decisions" / VERSION
+        folder.mkdir(parents=True,exist_ok=True)
         key = result["official"]["as_of"][:7]
         file = folder / (key + ".json")
         if not file.exists():
-            file.write_text(json.dumps({"model_version": VERSION, "first_published_at": result["generated_at"],
+            file.write_text(json.dumps({"model_version": VERSION, "first_recorded_at": result["generated_at"],
                 "decision": result["official"]}, indent=2, allow_nan=False), encoding="utf-8")
+        snapshots = DATA / "observations" / VERSION
+        snapshots.mkdir(parents=True,exist_ok=True)
+        observation = snapshots / (result["generated_at"][:10]+".json")
+        if not observation.exists():
+            observation.write_text(json.dumps({"model_version": VERSION,
+                "recorded_at": result["generated_at"], "gold_source": result["gold_source"],
+                "preview":result["preview"], "official_signal_date":result["official"]["as_of"],
+                "source_sha256":next(x["sha256"] for x in result["sources"] if x["name"]=="gold_daily")},indent=2,allow_nan=False),encoding="utf-8")
+        result["forward_start"] = min(p.stem for p in snapshots.glob("*.json"))
+        result["forward_observations"] = len(list(snapshots.glob("*.json")))
     result["sources"].sort(key=lambda x: x["name"])
     text = json.dumps(result, indent=2, allow_nan=False) + "\n"
     temporary = DATA / "snapshot.tmp"
@@ -198,6 +195,7 @@ def publish(result):
     # Successful macro-only runs are also recorded. They are not successful
     # gold model forecasts and never create artificial returns or trades.
     status = {"checked_at": result["generated_at"], "gold_status": result["gold_status"],
+              "model_version": VERSION,
               "policy_available": result["policy"] is not None, "warnings": result["warnings"]}
     (DATA / "refresh-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
     return status

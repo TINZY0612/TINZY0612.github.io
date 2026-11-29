@@ -4,9 +4,9 @@ Website: https://ziyik0612.me
 
 ## Gold strategy monitor
 
-[Gold dashboard](https://ziyik0612.me/gold/) accompanies the [gold trading research](https://github.com/TINZY0612/gold-trading-research). It shows public monetary-policy and CPI observations, a policy-spread chart, the paper's historical results and links to the PDF.
+[Gold dashboard](https://ziyik0612.me/gold/) accompanies the [gold trading research](https://github.com/TINZY0612/gold-trading-research). It shows six/twelve-month momentum, historical EWMA volatility, monthly gold/cash allocation, a daily preview, public monetary-policy and CPI observations, the paper's historical results and its PDF.
 
-The initial release deliberately leaves the combined gold allocation, momentum and historical volatility unavailable while a suitable public daily spot-gold feed is validated. Official reserves are also pending. Missing data are not a zero allocation. The paper's Refinitiv backtest remains separately labelled and there is no forward performance record at launch.
+Gold data comes from the free [GoldPrice.com daily CSV](https://www.goldprice.com/gold-price-history), with attribution. Official reserves remain pending and are not an input to the selected rule. Missing data are not a zero allocation. The paper's Refinitiv backtest remains separately labelled. Dated model calculations begin on 29 November 2026 and do not represent executed trades or a forward investment-return track record.
 
 The daily refresh workflow runs at 06:37 UTC. [Dashboard maintenance and source requirements](gold/README.md) document the calculation, freshness checks and deployment.
 
