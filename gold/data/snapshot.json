@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-11-29T12:58:57.719310+00:00",
+  "generated_at": "2026-11-29T13:10:09.354670+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -84,7 +84,7 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-11-29T12:58:57.719310+00:00",
+    "retrieved_at": "2026-11-29T13:10:09.354670+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
@@ -2308,32 +2308,40 @@
   },
   "sources": [
     {
-      "name": "CPIAUCNS",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=2021-01-01",
       "sha256": "0072137f6daca59e384359a751dd5fa4cf4b63b8a7529a93df92457e38475f80",
       "bytes": 1349,
-      "https_client": "Python verified HTTPS"
+      "https_client": "Python verified HTTPS",
+      "delivery": "FRED CSV",
+      "retrieved_at": "2026-11-29T13:10:10.972493+00:00",
+      "name": "CPIAUCNS"
     },
     {
-      "name": "DFF",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2021-01-01",
       "sha256": "6a33c69c8402142d544e52fb1069fedc5592fd8ff15bde264649aee16f7410dc",
       "bytes": 34517,
-      "https_client": "Python verified HTTPS"
+      "https_client": "Python verified HTTPS",
+      "delivery": "FRED CSV",
+      "retrieved_at": "2026-11-29T13:10:10.916112+00:00",
+      "name": "DFF"
     },
     {
-      "name": "DGS2",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-01",
       "sha256": "5fe558a0503a8f9f4b9901b0894fd725f440002cf15b4dc9d9672c186d9bac3a",
       "bytes": 24378,
-      "https_client": "Python verified HTTPS"
+      "https_client": "Python verified HTTPS",
+      "delivery": "FRED CSV",
+      "retrieved_at": "2026-11-29T13:10:10.924705+00:00",
+      "name": "DGS2"
     },
     {
-      "name": "DGS3MO",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-01",
       "sha256": "dbfe36d37c41869164075c300d858ebcdcd4110e1c99b527d5bdbb6eb9f849bf",
       "bytes": 24380,
-      "https_client": "Python verified HTTPS"
+      "https_client": "Python verified HTTPS",
+      "delivery": "FRED CSV",
+      "retrieved_at": "2026-11-29T13:10:10.942975+00:00",
+      "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",

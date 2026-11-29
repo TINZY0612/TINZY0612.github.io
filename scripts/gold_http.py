@@ -11,20 +11,20 @@ import urllib.request
 MAX_BYTES = 4 * 1024 * 1024
 
 
-def fetch(url):
+def fetch(url, timeout=20):
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != 'https' or parsed.username or parsed.password:
         raise ValueError('A public HTTPS URL without credentials is required')
     request = urllib.request.Request(url, headers={'User-Agent': 'ZiYik-Gold-Research/1.1'})
     client = 'Python verified HTTPS'
     try:
-        with urllib.request.urlopen(request, timeout=35) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             raw = response.read(MAX_BYTES + 1)
             if urllib.parse.urlsplit(response.url).scheme != 'https':
                 raise ValueError('A source redirected away from HTTPS')
-    except (ssl.SSLError, urllib.error.URLError) as exc:
+    except (ssl.SSLError, urllib.error.URLError, TimeoutError) as exc:
         reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
-        if not isinstance(reason, ssl.SSLCertVerificationError):
+        if not isinstance(reason, (ssl.SSLCertVerificationError,TimeoutError)):
             raise
         # Windows Schannel can build a valid chain when the bundled OpenSSL
         # trust path cannot. This does not skip certificate or host validation.
@@ -33,9 +33,9 @@ def fetch(url):
             raise
         response = subprocess.run([curl, '--fail', '--silent', '--show-error',
             '--location', '--proto', '=https', '--proto-redir', '=https',
-            '--max-time', '35', '--max-filesize', str(MAX_BYTES),
+            '--max-time', str(timeout), '--max-filesize', str(MAX_BYTES),
             '--user-agent', 'ZiYik-Gold-Research/1.1', url],
-            capture_output=True, timeout=45)
+            capture_output=True, timeout=timeout+5)
         if response.returncode:
             raise ValueError('Verified HTTPS client could not retrieve the source') from None
         raw = response.stdout

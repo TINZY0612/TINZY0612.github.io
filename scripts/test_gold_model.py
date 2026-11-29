@@ -165,6 +165,35 @@ class ModelChecks(unittest.TestCase):
             self.assertIsNone(out['official'])
             self.assertEqual(out['gold_status'],'unavailable')
 
+    def test_government_yield_fallback_selects_three_month_not_three_year(self):
+        def download(url,**kwargs):
+            if 'fred.stlouisfed.org' in url:raise TimeoutError('network test')
+            year=update.urllib.parse.parse_qs(update.urllib.parse.urlsplit(url).query)['field_tdr_date_value'][0]
+            xml=f'''<feed xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices"><m:properties><d:NEW_DATE>{year}-11-25T00:00:00</d:NEW_DATE><d:BC_3MONTH>4.34</d:BC_3MONTH><d:BC_2YEAR>4.61</d:BC_2YEAR><d:BC_3YEAR>9.99</d:BC_3YEAR></m:properties></feed>'''
+            return xml.encode(),{'url':url,'sha256':'fixture'}
+        with patch.object(update,'fetch',side_effect=download):
+            _,values,source=update.load_rate('DGS3MO',dt.date(2026,11,29))
+        self.assertEqual(values[dt.date(2026,11,25)],4.34)
+        self.assertEqual(source['field'],'BC_3MONTH')
+
+    def test_effective_funds_fallback_uses_ny_fed_percent_units(self):
+        def download(url,**kwargs):
+            if 'fred.stlouisfed.org' in url:raise TimeoutError('network test')
+            return update.json.dumps({'refRates':[{'type':'EFFR','effectiveDate':'2026-11-25','percentRate':3.88}]}).encode(),{'url':url,'sha256':'fixture'}
+        with patch.object(update,'fetch',side_effect=download):
+            _,values,source=update.load_rate('DFF',dt.date(2026,11,29))
+        self.assertEqual(values[dt.date(2026,11,25)],3.88)
+        self.assertIn('New York Fed',source['delivery'])
+
+    def test_network_failure_retains_original_observation_and_retrieval_dates(self):
+        with tempfile.TemporaryDirectory() as folder,patch.object(update,'DATA',Path(folder)),patch.object(update,'fetch',side_effect=TimeoutError('network test')):
+            cached={'series':{'DGS2':{'observations':[['2026-11-25',4.61]],'source':{'name':'DGS2','url':'https://fred.stlouisfed.org','retrieved_at':'2026-11-27T12:00:00Z','delivery':'FRED CSV'}}}}
+            (Path(folder)/'macro-inputs.json').write_text(update.json.dumps(cached))
+            _,values,source=update.load_rate('DGS2',dt.date(2026,11,29))
+        self.assertTrue(source['retained'])
+        self.assertEqual(source['retrieved_at'],'2026-11-27T12:00:00Z')
+        self.assertEqual(max(values),dt.date(2026,11,25))
+
 
 if __name__ == '__main__':
     unittest.main()

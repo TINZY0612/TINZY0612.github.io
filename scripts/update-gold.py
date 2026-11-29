@@ -8,12 +8,14 @@ import calendar
 import concurrent.futures
 import csv
 import datetime as dt
+import hashlib
 import io
 import json
 import math
 import os
 from pathlib import Path
 import urllib.parse
+import xml.etree.ElementTree as ET
 
 from gold_model import VERSION, allocation, asof, policy_signal, validate_prices
 from gold_feed import SOURCE_ID, SOURCE_PAGE, load_history
@@ -50,8 +52,73 @@ def csv_series(raw, column, today, gold=False):
 def load_rate(name, today):
     url = "https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode(
         {"id": name, "cosd": str(today.year - 5) + "-01-01"})
-    raw, receipt = fetch(url)
-    return name, csv_series(raw, name, today), receipt
+    try:
+        raw, receipt = fetch(url,timeout=10)
+        series = csv_series(raw,name,today)
+        receipt.update(delivery='FRED CSV',retrieved_at=dt.datetime.now(dt.timezone.utc).isoformat())
+        return name,series,receipt
+    except Exception:
+        pass
+    try:
+        if name=='CPIAUCNS':
+            fallback='https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0'
+            raw,receipt=fetch(fallback,timeout=15)
+            doc=json.loads(raw)
+            if doc.get('status')!='REQUEST_SUCCEEDED':raise ValueError('BLS request failed')
+            series=doc['Results']['series'][0]
+            if series['seriesID']!='CUUR0000SA0':raise ValueError('Unexpected BLS series')
+            values={dt.date(int(r['year']),int(r['period'][1:]),1):float(r['value'])
+                for r in series['data'] if r['period'].startswith('M') and r['period']!='M13'}
+            receipt.update(delivery='BLS API, same CPI series as FRED CPIAUCNS')
+        elif name=='DFF':
+            fallback='https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?'+urllib.parse.urlencode(
+                {'startDate':str(today.year-2)+'-01-01','endDate':today.isoformat()})
+            raw,receipt=fetch(fallback,timeout=15)
+            rows=json.loads(raw)['refRates']
+            if not rows or any(r['type']!='EFFR' for r in rows):raise ValueError('Unexpected New York Fed series')
+            values={dt.date.fromisoformat(r['effectiveDate']):float(r['percentRate']) for r in rows}
+            receipt.update(delivery='New York Fed EFFR, same effective-rate concept as DFF')
+        else:
+            field={'DGS2':'BC_2YEAR','DGS3MO':'BC_3MONTH'}[name]
+            values,receipts,bodies={},[],[]
+            namespace='{http://schemas.microsoft.com/ado/2007/08/dataservices}'
+            for year in range(today.year-2,today.year+1):
+                fallback='https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?'+urllib.parse.urlencode(
+                    {'data':'daily_treasury_yield_curve','field_tdr_date_value':year})
+                raw,part=fetch(fallback,timeout=15)
+                root=ET.fromstring(raw)
+                rows=root.findall('.//{http://schemas.microsoft.com/ado/2007/08/dataservices/metadata}properties')
+                if not rows:raise ValueError('Empty Treasury XML feed')
+                for row in rows:
+                    date=row.find(namespace+'NEW_DATE');value=row.find(namespace+field)
+                    if date is None or value is None or not value.text:continue
+                    day=dt.date.fromisoformat(date.text[:10])
+                    if day in values:raise ValueError('Duplicate Treasury date')
+                    values[day]=float(value.text)
+                receipts.append(part);bodies.append(raw)
+            receipt={'url':'https://home.treasury.gov/treasury-daily-interest-rate-xml-feed',
+                'sha256':hashlib.sha256(b'\n'.join(bodies)).hexdigest(),'bytes':sum(map(len,bodies)),
+                'sha256_scope':'Annual XML responses concatenated in ascending year order with newline separators',
+                'components':receipts,'delivery':'US Treasury constant-maturity par yield','field':field}
+        values={d:v for d,v in values.items() if dt.date(today.year-5,1,1)<=d<today}
+        if not values or any(not math.isfinite(v) or not -5<v<1000 for v in values.values()):
+            raise ValueError('Fallback observation units or coverage changed')
+        if name!='CPIAUCNS' and (today-max(values)).days>7:
+            raise ValueError('Fallback government observations are stale')
+        receipt['retrieved_at']=dt.datetime.now(dt.timezone.utc).isoformat()
+        return name,values,receipt
+    except Exception:
+        cached=DATA/'macro-inputs.json'
+        if not cached.exists():raise ValueError('Public macro routes are unavailable') from None
+        item=json.loads(cached.read_text(encoding='utf-8'))['series'].get(name)
+        if not item:raise ValueError('No retained macro series')
+        values={dt.date.fromisoformat(d):float(v) for d,v in item['observations'] if dt.date.fromisoformat(d)<today}
+        if not values:raise ValueError('Retained macro series is empty')
+        receipt=dict(item['source'],delivery='Retained last-success observations',
+            retained_delivery=item['source'].get('retained_delivery',item['source'].get('delivery')),
+            latest_observation=max(values).isoformat(),retained=True)
+        # The signal calculator still applies its observation-age checks.
+        return name,values,receipt
 
 
 def inflation_context(cpi, today, now):
@@ -81,13 +148,15 @@ def build(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     today = now.date()
     rates, sources, failures = {}, [], []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         jobs = {pool.submit(load_rate, name, today): name for name in ("DGS2", "DFF", "DGS3MO", "CPIAUCNS")}
         for future in concurrent.futures.as_completed(jobs):
             try:
                 name, series, source = future.result()
                 rates[name] = series
-                sources.append(dict(name=name, **source))
+                sources.append(dict(source,name=name))
+                if source.get('retained'):
+                    failures.append(name+' using retained public observations through '+max(series).isoformat())
             except Exception:
                 failures.append(jobs[future] + " download or validation failed")
     result = {"schema": "ziyik.gold-monitor/v1", "model_version": VERSION,
@@ -101,6 +170,8 @@ def build(now=None):
             "attribution": "Gold data: GoldPrice.com", "latest_close": None, "as_of": None},
         "sources": sources, "warnings": failures,
         "forward_start": None, "forward_observations": 0}
+    result['_macro_cache']={'series':{name:{'observations':[[d.isoformat(),v] for d,v in sorted(series.items())],
+        'source':next(s for s in sources if s['name']==name)} for name,series in rates.items()}}
     if "DGS2" in rates and "DFF" in rates:
         try:
             policy = policy_signal(rates["DGS2"], rates["DFF"], today)
@@ -160,6 +231,17 @@ def build(now=None):
 
 def publish(result):
     DATA.mkdir(parents=True, exist_ok=True)
+    cache=result.pop('_macro_cache',None)
+    if cache and cache['series']:
+        target=DATA/'macro-inputs.json'
+        if target.exists():
+            prior_cache=json.loads(target.read_text(encoding='utf-8'))
+            prior_cache['series'].update(cache['series'])
+            cache=prior_cache
+        cache['generated_at']=result['generated_at']
+        temporary=DATA/'macro-inputs.tmp'
+        temporary.write_text(json.dumps(cache,separators=(',',':'),allow_nan=False),encoding='utf-8')
+        os.replace(temporary,target)
     last_path = DATA / "snapshot.json"
     if last_path.exists() and result["official"] is None:
         prior = json.loads(last_path.read_text(encoding="utf-8"))

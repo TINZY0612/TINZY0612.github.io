@@ -111,7 +111,7 @@ function render(data) {
   $('gold-close-date').textContent = gold?.as_of || 'Unavailable';
   $('gold-close-status').textContent = ready ? 'Completed provider daily close · USD per troy ounce' : 'Historical close only while the feed is unavailable or stale';
   $('forward-note').textContent = data.forward_start ? `Dated signal calculations began ${data.forward_start}. ${data.forward_observations} daily record${data.forward_observations===1?'':'s'} retained. These are model observations, not executed trades or investment returns. The historical backtest below remains separate.` : 'No live gold performance record exists yet. The chart below is the paper’s historical backtest.';
-  const p = data.policy;
+  const p = ready ? data.preview.policy : data.policy;
   if (p && !expired) {
     $('policy-value').textContent = p.score ? 'Supports exposure' : 'No policy support';
     $('policy-value').classList.toggle('accent',!!p.score);

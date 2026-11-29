@@ -18,7 +18,9 @@ The [source acceptance comparison](data/feed-validation.json) reports 732 shared
 
 Run `python scripts/update-gold.py`. FRED supplies separate CSV responses for DGS2, DFF, DGS3MO and CPIAUCNS. The gold CSV and macro responses are validated, deterministic signals are calculated, and `gold/data/snapshot.json` is replaced atomically. Source URLs, date coverage and SHA-256 hashes are retained. `refresh-status.json` reports the collector's status separately from gold-model availability.
 
-The script uses the Python standard library. If Python's local TLS trust path fails certificate validation, `gold_http.py` can use the installed curl client's normal certificate verification. Certificate and hostname validation remain enabled. Windows includes curl, as does the Ubuntu Actions runner. No credentials are required and no insecure TLS option is used.
+The script uses the Python standard library. If Python's HTTPS client times out or its local TLS trust path fails certificate validation, `gold_http.py` can use the installed curl client's normal certificate verification. Certificate and hostname validation remain enabled. Windows includes curl, as does the Ubuntu Actions runner. No credentials are required and no insecure TLS option is used.
+
+If FRED's CSV route is unavailable, rates can come directly from Treasury's published constant-maturity XML and the New York Fed's EFFR API. CPI can use the official BLS API. The last successful public macro observations are retained in `data/macro-inputs.json` for temporary source outages. Their observation and original retrieval dates remain intact, retained delivery is labelled, and the calculator still rejects stale rate inputs. This cache contains government macro observations, not licensed gold history.
 
 The GitHub Actions workflow runs daily at 06:37 UTC, equivalent to 14:37 in Hong Kong and Malaysia. The first verified run after connection must succeed on the remote runner, not just on the laptop. Scheduled jobs can be delayed.
 
