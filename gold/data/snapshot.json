@@ -1,42 +1,42 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-11-30T19:41:20.134479+00:00",
+  "generated_at": "2026-12-02T03:26:51.103730+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
-    "as_of": "2026-10-30",
+    "as_of": "2026-11-27",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.17899509535642288,
-      "gold_return": -0.1595422164875796,
-      "cash_carry": 0.019452878868843282,
-      "start": "2026-04-30",
-      "end": "2026-10-30"
+      "excess_return": -0.21541225775573225,
+      "gold_return": -0.19561703149191834,
+      "cash_carry": 0.019795226263813914,
+      "start": "2026-05-29",
+      "end": "2026-11-27"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.07197876010590087,
-      "gold_return": -0.03386638414558141,
-      "cash_carry": 0.03811237596031947,
-      "start": "2025-10-31",
-      "end": "2026-10-30"
+      "excess_return": -0.16691681034187977,
+      "gold_return": -0.12854177354123675,
+      "cash_carry": 0.038375036800643025,
+      "start": "2025-11-28",
+      "end": "2026-11-27"
     },
     "momentum_score": 0.0,
-    "volatility": 0.2440402790892373,
+    "volatility": 0.2646204627652801,
     "policy": {
       "score": 0,
-      "spread_pp": 0.8725000000000002,
-      "as_of": "2026-10-29",
-      "rate_cutoff": "2026-10-29",
+      "spread_pp": 0.7855000000000001,
+      "as_of": "2026-11-25",
+      "rate_cutoff": "2026-11-26",
       "yield2": 4.61,
       "funds": 3.88
     },
     "risk_budget": 0.16,
-    "holding_month": "2026-11",
-    "reconstructed_at_launch": true
+    "holding_month": "2026-12",
+    "reconstructed_at_launch": false
   },
   "preview": {
     "as_of": "2026-11-27",
@@ -73,32 +73,24 @@
   "policy": {
     "status": "available",
     "score": 0,
-    "spread_pp": 0.7855000000000001,
-    "as_of": "2026-11-25",
-    "rate_cutoff": "2026-11-27",
-    "yield2": 4.61,
-    "funds": 3.88
+    "spread_pp": 0.7925000000000001,
+    "as_of": "2026-11-30",
+    "rate_cutoff": "2026-12-01",
+    "yield2": 4.74,
+    "funds": 3.89
   },
   "inflation": {
     "status": "available",
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-11-30T19:41:20.134479+00:00",
+    "retrieved_at": "2026-12-02T03:26:51.103730+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-09-12",
-      "spread_pp": -1.4685000000000001
-    },
-    {
-      "date": "2024-09-13",
-      "spread_pp": -1.4835
-    },
     {
       "date": "2024-09-16",
       "spread_pp": -1.509
@@ -2290,6 +2282,14 @@
     {
       "date": "2026-11-25",
       "spread_pp": 0.79
+    },
+    {
+      "date": "2026-11-27",
+      "spread_pp": 0.7855000000000001
+    },
+    {
+      "date": "2026-11-30",
+      "spread_pp": 0.7865000000000001
     }
   ],
   "reserves": {
@@ -2313,34 +2313,34 @@
       "bytes": 1349,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-30T19:41:20.567362+00:00",
+      "retrieved_at": "2026-12-02T03:26:52.188447+00:00",
       "name": "CPIAUCNS"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2021-01-01",
-      "sha256": "6a33c69c8402142d544e52fb1069fedc5592fd8ff15bde264649aee16f7410dc",
-      "bytes": 34517,
+      "sha256": "1e4ed29cb0d3b8f6e29e1ea68cdf7584f2e7c0c0626b5b50f2e5a91a3105ddd6",
+      "bytes": 34581,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-30T19:41:20.588139+00:00",
+      "retrieved_at": "2026-12-02T03:26:52.422840+00:00",
       "name": "DFF"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-01",
-      "sha256": "5fe558a0503a8f9f4b9901b0894fd725f440002cf15b4dc9d9672c186d9bac3a",
-      "bytes": 24378,
+      "sha256": "8eb653c37202bcc4c6a2a3489751a28201dee8e39733dc36791549364428d70c",
+      "bytes": 24422,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-30T19:41:20.690780+00:00",
+      "retrieved_at": "2026-12-02T03:26:52.600615+00:00",
       "name": "DGS2"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-01",
-      "sha256": "dbfe36d37c41869164075c300d858ebcdcd4110e1c99b527d5bdbb6eb9f849bf",
-      "bytes": 24380,
+      "sha256": "69737a3f6429b865a03931766472bfa09a40b71ce01dd8488e5885f5e27398b4",
+      "bytes": 24424,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-11-30T19:41:20.614730+00:00",
+      "retrieved_at": "2026-12-02T03:26:52.665919+00:00",
       "name": "DGS3MO"
     },
     {
@@ -2370,5 +2370,5 @@
   ],
   "warnings": [],
   "forward_start": "2026-11-29",
-  "forward_observations": 2
+  "forward_observations": 3
 }
