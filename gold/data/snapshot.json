@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-02T03:26:51.103730+00:00",
+  "generated_at": "2026-12-03T08:08:31.105829+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -39,44 +39,44 @@
     "reconstructed_at_launch": false
   },
   "preview": {
-    "as_of": "2026-11-27",
+    "as_of": "2026-12-01",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.2003773361085771,
-      "gold_return": -0.18038001669613923,
-      "cash_carry": 0.019997319412437875,
-      "start": "2026-05-27",
-      "end": "2026-11-27"
+      "excess_return": -0.21587145928603313,
+      "gold_return": -0.1959049886001929,
+      "cash_carry": 0.019966470685840232,
+      "start": "2026-06-01",
+      "end": "2026-12-01"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.1592429111545265,
-      "gold_return": -0.12075855511019629,
-      "cash_carry": 0.038484356044330204,
-      "start": "2025-11-27",
-      "end": "2026-11-27"
+      "excess_return": -0.18779714652375923,
+      "gold_return": -0.14926336152494202,
+      "cash_carry": 0.03853378499881721,
+      "start": "2025-12-01",
+      "end": "2026-12-01"
     },
     "momentum_score": 0.0,
-    "volatility": 0.2646204627652801,
+    "volatility": 0.260589348188552,
     "policy": {
       "score": 0,
-      "spread_pp": 0.7855000000000001,
-      "as_of": "2026-11-25",
-      "rate_cutoff": "2026-11-26",
-      "yield2": 4.61,
-      "funds": 3.88
+      "spread_pp": 0.7925000000000001,
+      "as_of": "2026-11-30",
+      "rate_cutoff": "2026-11-30",
+      "yield2": 4.74,
+      "funds": 3.89
     },
     "risk_budget": 0.16
   },
   "policy": {
     "status": "available",
     "score": 0,
-    "spread_pp": 0.7925000000000001,
-    "as_of": "2026-11-30",
-    "rate_cutoff": "2026-12-01",
-    "yield2": 4.74,
+    "spread_pp": 0.806,
+    "as_of": "2026-12-01",
+    "rate_cutoff": "2026-12-02",
+    "yield2": 4.84,
     "funds": 3.89
   },
   "inflation": {
@@ -84,17 +84,13 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-12-02T03:26:51.103730+00:00",
+    "retrieved_at": "2026-12-03T08:08:31.105829+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-09-16",
-      "spread_pp": -1.509
-    },
     {
       "date": "2024-09-17",
       "spread_pp": -1.534
@@ -2290,6 +2286,10 @@
     {
       "date": "2026-11-30",
       "spread_pp": 0.7865000000000001
+    },
+    {
+      "date": "2026-12-01",
+      "spread_pp": 0.7925000000000001
     }
   ],
   "reserves": {
@@ -2303,8 +2303,8 @@
     "name": "GoldPrice.com",
     "url": "https://www.goldprice.com/gold-price-history",
     "attribution": "Gold data: GoldPrice.com",
-    "latest_close": 3652.325,
-    "as_of": "2026-11-27"
+    "latest_close": 3606.145,
+    "as_of": "2026-12-01"
   },
   "sources": [
     {
@@ -2313,40 +2313,40 @@
       "bytes": 1349,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-02T03:26:52.188447+00:00",
+      "retrieved_at": "2026-12-03T08:08:31.555272+00:00",
       "name": "CPIAUCNS"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2021-01-01",
-      "sha256": "1e4ed29cb0d3b8f6e29e1ea68cdf7584f2e7c0c0626b5b50f2e5a91a3105ddd6",
-      "bytes": 34581,
+      "sha256": "f86d46c334a78847d3941503f71651788232fede7b3e8b006803750c6d747c4c",
+      "bytes": 34597,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-02T03:26:52.422840+00:00",
+      "retrieved_at": "2026-12-03T08:08:31.317591+00:00",
       "name": "DFF"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-01",
-      "sha256": "8eb653c37202bcc4c6a2a3489751a28201dee8e39733dc36791549364428d70c",
-      "bytes": 24422,
+      "sha256": "2c87b96df3aded064aa8ba7c2706c2494c0fce584b2528007dcbf2002097b464",
+      "bytes": 24438,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-02T03:26:52.600615+00:00",
+      "retrieved_at": "2026-12-03T08:08:31.314158+00:00",
       "name": "DGS2"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-01",
-      "sha256": "69737a3f6429b865a03931766472bfa09a40b71ce01dd8488e5885f5e27398b4",
-      "bytes": 24424,
+      "sha256": "04a4657a607e84552da68cc71ca20924b0c67e685e577682ee79924e883339c2",
+      "bytes": 24440,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-02T03:26:52.665919+00:00",
+      "retrieved_at": "2026-12-03T08:08:31.812660+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "4edac59ef395d375d604f27144aa3be61658249703fc28765e7b6ee956ce37c4",
-      "bytes": 256371,
+      "sha256": "cd3b124aacdcb4b8ea1cbe4c97f4440a1748df2215c828b353c30432449aa83e",
+      "bytes": 256410,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2356,8 +2356,8 @@
       "provider_stated_licence": "CC BY 4.0",
       "units": "USD per troy ounce",
       "first_observation": "2015-01-02",
-      "latest_observation": "2026-11-27",
-      "observations": 2991,
+      "latest_observation": "2026-12-01",
+      "observations": 2993,
       "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
@@ -2370,5 +2370,5 @@
   ],
   "warnings": [],
   "forward_start": "2026-11-29",
-  "forward_observations": 3
+  "forward_observations": 4
 }
