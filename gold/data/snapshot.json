@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-05T15:53:58.339027+00:00",
+  "generated_at": "2026-12-06T15:56:02.356703+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -84,7 +84,7 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-12-05T15:53:58.339027+00:00",
+    "retrieved_at": "2026-12-06T15:56:02.356703+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
@@ -2313,7 +2313,7 @@
       "bytes": 1349,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-05T15:53:58.753271+00:00",
+      "retrieved_at": "2026-12-06T15:56:02.525393+00:00",
       "name": "CPIAUCNS"
     },
     {
@@ -2322,7 +2322,7 @@
       "bytes": 34629,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-05T15:53:58.783653+00:00",
+      "retrieved_at": "2026-12-06T15:56:02.655640+00:00",
       "name": "DFF"
     },
     {
@@ -2331,7 +2331,7 @@
       "bytes": 24470,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-05T15:53:58.752820+00:00",
+      "retrieved_at": "2026-12-06T15:56:02.658432+00:00",
       "name": "DGS2"
     },
     {
@@ -2340,7 +2340,7 @@
       "bytes": 24472,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-05T15:53:58.728717+00:00",
+      "retrieved_at": "2026-12-06T15:56:02.611704+00:00",
       "name": "DGS3MO"
     },
     {
@@ -2370,5 +2370,5 @@
   ],
   "warnings": [],
   "forward_start": "2026-11-29",
-  "forward_observations": 6
+  "forward_observations": 7
 }
