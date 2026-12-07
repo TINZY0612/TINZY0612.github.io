@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-06T15:56:02.356703+00:00",
+  "generated_at": "2026-12-07T20:08:17.844873+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -84,7 +84,7 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-12-06T15:56:02.356703+00:00",
+    "retrieved_at": "2026-12-07T20:08:17.844873+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
@@ -2313,7 +2313,7 @@
       "bytes": 1349,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-06T15:56:02.525393+00:00",
+      "retrieved_at": "2026-12-07T20:08:18.379443+00:00",
       "name": "CPIAUCNS"
     },
     {
@@ -2322,7 +2322,7 @@
       "bytes": 34629,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-06T15:56:02.655640+00:00",
+      "retrieved_at": "2026-12-07T20:08:18.378848+00:00",
       "name": "DFF"
     },
     {
@@ -2331,7 +2331,7 @@
       "bytes": 24470,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-06T15:56:02.658432+00:00",
+      "retrieved_at": "2026-12-07T20:08:18.344353+00:00",
       "name": "DGS2"
     },
     {
@@ -2340,13 +2340,13 @@
       "bytes": 24472,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-06T15:56:02.611704+00:00",
+      "retrieved_at": "2026-12-07T20:08:18.389530+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "a82e7f9290270f8d50a5ac0acebbe7f9f85c58bb4ce3a17aa2f166c3f2a19fc3",
-      "bytes": 256468,
+      "sha256": "8d2b0a887d286feb218f03aca80cf78158dbf43eaa1b89dcc1613c0567402bc9",
+      "bytes": 256487,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2362,7 +2362,7 @@
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
       "excluded": {
-        "weekend_rows": 62,
+        "weekend_rows": 63,
         "open_or_future_rows": 0,
         "pre_2015_rows": 11748
       }
@@ -2370,5 +2370,5 @@
   ],
   "warnings": [],
   "forward_start": "2026-11-29",
-  "forward_observations": 7
+  "forward_observations": 8
 }
