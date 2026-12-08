@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-07T20:08:17.844873+00:00",
+  "generated_at": "2026-12-08T18:59:03.070183+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -39,33 +39,33 @@
     "reconstructed_at_launch": false
   },
   "preview": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.17211289671450514,
-      "gold_return": -0.15210187496229288,
-      "cash_carry": 0.020011021752212255,
-      "start": "2026-06-04",
-      "end": "2026-12-04"
+      "excess_return": -0.1466091484855646,
+      "gold_return": -0.12634577859624285,
+      "cash_carry": 0.02026336988932176,
+      "start": "2026-06-05",
+      "end": "2026-12-07"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.13523520936007027,
-      "gold_return": -0.096655239727658,
-      "cash_carry": 0.03857996963241228,
-      "start": "2025-12-04",
-      "end": "2026-12-04"
+      "excess_return": -0.1477063772867926,
+      "gold_return": -0.10886754654725439,
+      "cash_carry": 0.0388388307395382,
+      "start": "2025-12-05",
+      "end": "2026-12-07"
     },
     "momentum_score": 0.0,
-    "volatility": 0.26263373783969374,
+    "volatility": 0.26051858799641603,
     "policy": {
       "score": 0,
-      "spread_pp": 0.8310000000000001,
-      "as_of": "2026-12-03",
-      "rate_cutoff": "2026-12-03",
-      "yield2": 4.86,
+      "spread_pp": 0.841,
+      "as_of": "2026-12-04",
+      "rate_cutoff": "2026-12-04",
+      "yield2": 4.79,
       "funds": 3.89
     },
     "risk_budget": 0.16
@@ -73,10 +73,10 @@
   "policy": {
     "status": "available",
     "score": 0,
-    "spread_pp": 0.8310000000000001,
-    "as_of": "2026-12-03",
-    "rate_cutoff": "2026-12-04",
-    "yield2": 4.86,
+    "spread_pp": 0.841,
+    "as_of": "2026-12-04",
+    "rate_cutoff": "2026-12-07",
+    "yield2": 4.79,
     "funds": 3.89
   },
   "inflation": {
@@ -84,17 +84,13 @@
     "reference_month": "2026-09",
     "annual_rate": 0.03737684729064039,
     "acceleration": 0.004812642899757247,
-    "retrieved_at": "2026-12-07T20:08:17.844873+00:00",
+    "retrieved_at": "2026-12-08T18:59:03.070183+00:00",
     "latest_index_reference": "2026-10",
     "latest_index": 337.511,
     "comparison_gap": true,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-09-19",
-      "spread_pp": -1.5765
-    },
     {
       "date": "2024-09-20",
       "spread_pp": -1.568
@@ -2290,6 +2286,10 @@
     {
       "date": "2026-12-03",
       "spread_pp": 0.8190000000000002
+    },
+    {
+      "date": "2026-12-04",
+      "spread_pp": 0.8310000000000001
     }
   ],
   "reserves": {
@@ -2303,8 +2303,8 @@
     "name": "GoldPrice.com",
     "url": "https://www.goldprice.com/gold-price-history",
     "attribution": "Gold data: GoldPrice.com",
-    "latest_close": 3794.59,
-    "as_of": "2026-12-04"
+    "latest_close": 3781.075,
+    "as_of": "2026-12-07"
   },
   "sources": [
     {
@@ -2313,40 +2313,40 @@
       "bytes": 1349,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-07T20:08:18.379443+00:00",
+      "retrieved_at": "2026-12-08T18:59:03.766577+00:00",
       "name": "CPIAUCNS"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2021-01-01",
-      "sha256": "3f05f93c08d9cdd040bdfd9a846fdd6f3e3e184d040e9082a38f029542a586f1",
-      "bytes": 34629,
+      "sha256": "62d0fbf8d0e1939806be3525b627d3704c564fa5e823c5893375174b73c46ffd",
+      "bytes": 34645,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-07T20:08:18.378848+00:00",
+      "retrieved_at": "2026-12-08T18:59:03.600085+00:00",
       "name": "DFF"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-01",
-      "sha256": "61995d3161c52e2766ccec05ec3c976239f50626d43369ae8273825483849db8",
-      "bytes": 24470,
+      "sha256": "31b042a33882b51eb7aaf0e5ca419aac5ca60dba1a59ebf63a7ddbaff4163638",
+      "bytes": 24486,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-07T20:08:18.344353+00:00",
+      "retrieved_at": "2026-12-08T18:59:03.766207+00:00",
       "name": "DGS2"
     },
     {
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-01",
-      "sha256": "bfb27476a5e282b8e882d706c6b2ab5f043914fc04a47f790dc43c4dac6dec6c",
-      "bytes": 24472,
+      "sha256": "b2e16c352986ff88f4fb60c6aaabc5a8b03b51633f1d4e183051359d229fef9c",
+      "bytes": 24488,
       "https_client": "Python verified HTTPS",
       "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-07T20:08:18.389530+00:00",
+      "retrieved_at": "2026-12-08T18:59:03.787914+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "8d2b0a887d286feb218f03aca80cf78158dbf43eaa1b89dcc1613c0567402bc9",
-      "bytes": 256487,
+      "sha256": "b809ccc1e0bfe09c7bf5452ee55f1ccc5cd3f0b3ca13487c93c819fc034b7e06",
+      "bytes": 256526,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2356,13 +2356,13 @@
       "provider_stated_licence": "CC BY 4.0",
       "units": "USD per troy ounce",
       "first_observation": "2015-01-02",
-      "latest_observation": "2026-12-04",
-      "observations": 2996,
+      "latest_observation": "2026-12-07",
+      "observations": 2997,
       "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
       "excluded": {
-        "weekend_rows": 63,
+        "weekend_rows": 64,
         "open_or_future_rows": 0,
         "pre_2015_rows": 11748
       }
@@ -2370,5 +2370,5 @@
   ],
   "warnings": [],
   "forward_start": "2026-11-29",
-  "forward_observations": 8
+  "forward_observations": 9
 }
