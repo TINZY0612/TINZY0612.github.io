@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-10T23:27:27.003487+00:00",
+  "generated_at": "2026-12-11T23:53:03.244361+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -73,28 +73,24 @@
   "policy": {
     "status": "available",
     "score": 0,
-    "spread_pp": 0.8830000000000002,
-    "as_of": "2026-12-09",
-    "rate_cutoff": "2026-12-09",
+    "spread_pp": 0.8725000000000002,
+    "as_of": "2026-12-10",
+    "rate_cutoff": "2026-12-10",
     "yield2": 4.78,
-    "funds": 3.89
+    "funds": 4.14
   },
   "inflation": {
     "status": "available",
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-10T23:27:27.003487+00:00",
+    "retrieved_at": "2026-12-11T23:53:03.244361+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-09-25",
-      "spread_pp": -1.5525
-    },
     {
       "date": "2024-09-26",
       "spread_pp": -1.5425
@@ -2290,6 +2286,10 @@
     {
       "date": "2026-12-09",
       "spread_pp": 0.8725000000000002
+    },
+    {
+      "date": "2026-12-10",
+      "spread_pp": 0.8830000000000002
     }
   ],
   "reserves": {
@@ -2312,35 +2312,80 @@
       "sha256": "816dadcf063701a06503c6a66b19c6a7fd17c2463d7e79ebcf9fffeb930b1eb8",
       "bytes": 1368,
       "https_client": "Python verified HTTPS",
-      "delivery": "FRED CSV",
+      "delivery": "Retained last-success observations",
       "retrieved_at": "2026-12-10T23:27:27.457677+00:00",
-      "name": "CPIAUCNS"
+      "name": "CPIAUCNS",
+      "retained_delivery": "FRED CSV",
+      "latest_observation": "2026-11-01",
+      "retained": true
     },
     {
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2021-01-01",
-      "sha256": "c40b622fadb693f55144d23c5a08d865e2611883fc36a46d9459bded7d7fa44f",
-      "bytes": 34725,
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-11",
+      "sha256": "ad4e13478cce695f25b13fd0fdc748bb606d4846517520e6656ffd54cbceab39",
+      "bytes": 208500,
       "https_client": "Python verified HTTPS",
-      "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-10T23:27:27.400736+00:00",
+      "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
+      "retrieved_at": "2026-12-11T23:53:13.627638+00:00",
       "name": "DFF"
     },
     {
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-01",
-      "sha256": "6c0e00ef8b945f277e3c4c7ea8bd76f3012edf4f4b3beddaa5488f5afc3d27e6",
-      "bytes": 24534,
-      "https_client": "Python verified HTTPS",
-      "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-10T23:27:27.308407+00:00",
+      "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
+      "sha256": "0b0da64b115c9177e4354af3713e5604268e34ecac74def4cce4b7abf24e1371",
+      "bytes": 996352,
+      "sha256_scope": "Annual XML responses concatenated in ascending year order with newline separators",
+      "components": [
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024",
+          "sha256": "f83cea1dd355da1d341bb8d939479e4e3cfe7720b043b4b8d2e80b230819dc3a",
+          "bytes": 284423,
+          "https_client": "Python verified HTTPS"
+        },
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+          "sha256": "cc5379ee3ddf6f0abc6af82804a67a1d0a85f9b9b5c2fcc9d6755615c2e56972",
+          "bytes": 345104,
+          "https_client": "Python verified HTTPS"
+        },
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+          "sha256": "ea264ad3cfe070727becdefdc6ccb379012de7db38b55bdd6ccb16f22a5b8599",
+          "bytes": 366825,
+          "https_client": "Python verified HTTPS"
+        }
+      ],
+      "delivery": "US Treasury constant-maturity par yield",
+      "field": "BC_2YEAR",
+      "retrieved_at": "2026-12-11T23:53:14.183470+00:00",
       "name": "DGS2"
     },
     {
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-01",
-      "sha256": "5cb31ff50ef73d9bb04d97b1545507eb9887e32bf5af98b2111d40427a98df51",
-      "bytes": 24536,
-      "https_client": "Python verified HTTPS",
-      "delivery": "FRED CSV",
-      "retrieved_at": "2026-12-10T23:27:27.696515+00:00",
+      "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
+      "sha256": "0b0da64b115c9177e4354af3713e5604268e34ecac74def4cce4b7abf24e1371",
+      "bytes": 996352,
+      "sha256_scope": "Annual XML responses concatenated in ascending year order with newline separators",
+      "components": [
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024",
+          "sha256": "f83cea1dd355da1d341bb8d939479e4e3cfe7720b043b4b8d2e80b230819dc3a",
+          "bytes": 284423,
+          "https_client": "Python verified HTTPS"
+        },
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+          "sha256": "cc5379ee3ddf6f0abc6af82804a67a1d0a85f9b9b5c2fcc9d6755615c2e56972",
+          "bytes": 345104,
+          "https_client": "Python verified HTTPS"
+        },
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+          "sha256": "ea264ad3cfe070727becdefdc6ccb379012de7db38b55bdd6ccb16f22a5b8599",
+          "bytes": 366825,
+          "https_client": "Python verified HTTPS"
+        }
+      ],
+      "delivery": "US Treasury constant-maturity par yield",
+      "field": "BC_3MONTH",
+      "retrieved_at": "2026-12-11T23:53:14.191708+00:00",
       "name": "DGS3MO"
     },
     {
@@ -2368,7 +2413,9 @@
       }
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "CPIAUCNS using retained public observations through 2026-11-01"
+  ],
   "forward_start": "2026-11-29",
-  "forward_observations": 11
+  "forward_observations": 12
 }
