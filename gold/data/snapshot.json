@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-16T02:36:06.379149+00:00",
+  "generated_at": "2026-12-16T17:31:44.112010+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -84,7 +84,7 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-16T02:36:06.379149+00:00",
+    "retrieved_at": "2026-12-16T17:31:44.112010+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
@@ -2321,11 +2321,11 @@
     },
     {
       "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-16",
-      "sha256": "61579066e396003f4f8b065ed05aec4162a517365280ac1164b2cb3e31437b32",
-      "bytes": 209064,
+      "sha256": "8536ca7cd20973c797d63e23f9900e410ec291e980bd08eadd8cf7fffba98152",
+      "bytes": 209346,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2026-12-16T02:36:17.118116+00:00",
+      "retrieved_at": "2026-12-16T17:31:54.616503+00:00",
       "name": "DFF"
     },
     {
@@ -2355,7 +2355,7 @@
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_2YEAR",
-      "retrieved_at": "2026-12-16T02:36:17.412580+00:00",
+      "retrieved_at": "2026-12-16T17:31:55.176484+00:00",
       "name": "DGS2"
     },
     {
@@ -2385,7 +2385,7 @@
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_3MONTH",
-      "retrieved_at": "2026-12-16T02:36:17.426864+00:00",
+      "retrieved_at": "2026-12-16T17:31:54.952675+00:00",
       "name": "DGS3MO"
     },
     {
