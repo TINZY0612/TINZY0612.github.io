@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-19T12:42:31.258703+00:00",
+  "generated_at": "2026-12-20T12:48:00.508457+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -39,33 +39,33 @@
     "reconstructed_at_launch": false
   },
   "preview": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.15235070588363908,
-      "gold_return": -0.13213627235681646,
-      "cash_carry": 0.020214433526822617,
-      "start": "2026-06-17",
-      "end": "2026-12-17"
+      "excess_return": -0.15116359463835316,
+      "gold_return": -0.13093386901148607,
+      "cash_carry": 0.02022972562686709,
+      "start": "2026-06-18",
+      "end": "2026-12-18"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.18784010257131112,
-      "gold_return": -0.1490154533520648,
-      "cash_carry": 0.03882464921924633,
-      "start": "2025-12-17",
-      "end": "2026-12-17"
+      "excess_return": -0.19471906092891267,
+      "gold_return": -0.15587363125526443,
+      "cash_carry": 0.038845429673648235,
+      "start": "2025-12-18",
+      "end": "2026-12-18"
     },
     "momentum_score": 0.0,
-    "volatility": 0.2649825626804073,
+    "volatility": 0.2633919875841319,
     "policy": {
       "score": 0,
-      "spread_pp": 0.7940000000000002,
-      "as_of": "2026-12-16",
-      "rate_cutoff": "2026-12-16",
-      "yield2": 4.71,
+      "spread_pp": 0.7815000000000001,
+      "as_of": "2026-12-17",
+      "rate_cutoff": "2026-12-17",
+      "yield2": 4.81,
       "funds": 4.14
     },
     "risk_budget": 0.16
@@ -84,7 +84,7 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-19T12:42:31.258703+00:00",
+    "retrieved_at": "2026-12-20T12:48:00.508457+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
@@ -2303,8 +2303,8 @@
     "name": "GoldPrice.com",
     "url": "https://www.goldprice.com/gold-price-history",
     "attribution": "Gold data: GoldPrice.com",
-    "latest_close": 3695.06,
-    "as_of": "2026-12-17"
+    "latest_close": 3657.895,
+    "as_of": "2026-12-18"
   },
   "sources": [
     {
@@ -2320,12 +2320,12 @@
       "retained": true
     },
     {
-      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-19",
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-20",
       "sha256": "fde4e7eb93b033c4051f157d73a640c16c2cc9f8b4652e789da6fa5cbbdcf73e",
       "bytes": 209910,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2026-12-19T12:42:41.666195+00:00",
+      "retrieved_at": "2026-12-20T12:48:11.011900+00:00",
       "name": "DFF"
     },
     {
@@ -2355,7 +2355,7 @@
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_2YEAR",
-      "retrieved_at": "2026-12-19T12:42:42.034903+00:00",
+      "retrieved_at": "2026-12-20T12:48:11.297471+00:00",
       "name": "DGS2"
     },
     {
@@ -2385,13 +2385,13 @@
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_3MONTH",
-      "retrieved_at": "2026-12-19T12:42:42.099313+00:00",
+      "retrieved_at": "2026-12-20T12:48:11.308927+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "5c8e8a47fae408011f56f6cd0d802bbe988224a91d209534241c07cd6a268e0f",
-      "bytes": 256721,
+      "sha256": "84231446b21aebc41b4d7ee10d6892982d8372c13ee2eb0a7277f97efc8911e1",
+      "bytes": 256741,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2401,8 +2401,8 @@
       "provider_stated_licence": "CC BY 4.0",
       "units": "USD per troy ounce",
       "first_observation": "2015-01-02",
-      "latest_observation": "2026-12-17",
-      "observations": 3005,
+      "latest_observation": "2026-12-18",
+      "observations": 3006,
       "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
@@ -2417,5 +2417,5 @@
     "CPIAUCNS using retained public observations through 2026-11-01"
   ],
   "forward_start": "2026-11-29",
-  "forward_observations": 19
+  "forward_observations": 20
 }

@@ -1,0 +1,46 @@
+{
+  "model_version": "gold-goldprice-v1",
+  "recorded_at": "2026-12-20T12:48:00.508457+00:00",
+  "gold_source": {
+    "id": "goldprice-metalsdev-daily",
+    "name": "GoldPrice.com",
+    "url": "https://www.goldprice.com/gold-price-history",
+    "attribution": "Gold data: GoldPrice.com",
+    "latest_close": 3657.895,
+    "as_of": "2026-12-18"
+  },
+  "preview": {
+    "as_of": "2026-12-18",
+    "weight": 0.0,
+    "cash_weight": 1.0,
+    "momentum6": {
+      "score": 0,
+      "excess_return": -0.15116359463835316,
+      "gold_return": -0.13093386901148607,
+      "cash_carry": 0.02022972562686709,
+      "start": "2026-06-18",
+      "end": "2026-12-18"
+    },
+    "momentum12": {
+      "score": 0,
+      "excess_return": -0.19471906092891267,
+      "gold_return": -0.15587363125526443,
+      "cash_carry": 0.038845429673648235,
+      "start": "2025-12-18",
+      "end": "2026-12-18"
+    },
+    "momentum_score": 0.0,
+    "volatility": 0.2633919875841319,
+    "policy": {
+      "score": 0,
+      "spread_pp": 0.7815000000000001,
+      "as_of": "2026-12-17",
+      "rate_cutoff": "2026-12-17",
+      "yield2": 4.81,
+      "funds": 4.14
+    },
+    "risk_budget": 0.16
+  },
+  "official_signal_date": "2026-11-27",
+  "source_sha256": "84231446b21aebc41b4d7ee10d6892982d8372c13ee2eb0a7277f97efc8911e1"
+}
