@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-20T12:48:00.508457+00:00",
+  "generated_at": "2026-12-21T16:05:07.817430+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -84,7 +84,7 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-20T12:48:00.508457+00:00",
+    "retrieved_at": "2026-12-21T16:05:07.817430+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
@@ -2320,12 +2320,12 @@
       "retained": true
     },
     {
-      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-20",
-      "sha256": "fde4e7eb93b033c4051f157d73a640c16c2cc9f8b4652e789da6fa5cbbdcf73e",
-      "bytes": 209910,
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-21",
+      "sha256": "94f833f82f1505c645398806361d16437741b07f62580e72cffb157219a962e8",
+      "bytes": 210192,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2026-12-20T12:48:11.011900+00:00",
+      "retrieved_at": "2026-12-21T16:05:18.998957+00:00",
       "name": "DFF"
     },
     {
@@ -2355,7 +2355,7 @@
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_2YEAR",
-      "retrieved_at": "2026-12-20T12:48:11.297471+00:00",
+      "retrieved_at": "2026-12-21T16:05:19.789007+00:00",
       "name": "DGS2"
     },
     {
@@ -2385,13 +2385,13 @@
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_3MONTH",
-      "retrieved_at": "2026-12-20T12:48:11.308927+00:00",
+      "retrieved_at": "2026-12-21T16:05:19.817227+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "84231446b21aebc41b4d7ee10d6892982d8372c13ee2eb0a7277f97efc8911e1",
-      "bytes": 256741,
+      "sha256": "edb91112bba21b0aec6e29194ca5218659cb26d90f0f33a677ee02b66abd2e5f",
+      "bytes": 256761,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2407,7 +2407,7 @@
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
       "excluded": {
-        "weekend_rows": 66,
+        "weekend_rows": 67,
         "open_or_future_rows": 0,
         "pre_2015_rows": 11748
       }
@@ -2417,5 +2417,5 @@
     "CPIAUCNS using retained public observations through 2026-11-01"
   ],
   "forward_start": "2026-11-29",
-  "forward_observations": 20
+  "forward_observations": 21
 }
