@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-24T14:17:53.197693+00:00",
+  "generated_at": "2026-12-25T14:14:36.393071+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -39,33 +39,33 @@
     "reconstructed_at_launch": false
   },
   "preview": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.1540064375024498,
-      "gold_return": -0.13371259841098515,
-      "cash_carry": 0.02029383909146465,
-      "start": "2026-06-22",
-      "end": "2026-12-22"
+      "excess_return": -0.13832017091243287,
+      "gold_return": -0.11801023901993424,
+      "cash_carry": 0.020309931892498634,
+      "start": "2026-06-23",
+      "end": "2026-12-23"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.22480893036242433,
-      "gold_return": -0.18587518234143352,
-      "cash_carry": 0.03893374802099081,
-      "start": "2025-12-22",
-      "end": "2026-12-22"
+      "excess_return": -0.2240965857693371,
+      "gold_return": -0.18514069312716308,
+      "cash_carry": 0.03895589264217403,
+      "start": "2025-12-23",
+      "end": "2026-12-23"
     },
     "momentum_score": 0.0,
-    "volatility": 0.2598270561618603,
+    "volatility": 0.2583156555679366,
     "policy": {
       "score": 0,
-      "spread_pp": 0.7695000000000002,
-      "as_of": "2026-12-21",
-      "rate_cutoff": "2026-12-21",
-      "yield2": 4.86,
+      "spread_pp": 0.7675000000000002,
+      "as_of": "2026-12-22",
+      "rate_cutoff": "2026-12-22",
+      "yield2": 4.85,
       "funds": 4.14
     },
     "risk_budget": 0.16
@@ -73,10 +73,10 @@
   "policy": {
     "status": "available",
     "score": 0,
-    "spread_pp": 0.7660000000000002,
-    "as_of": "2026-12-23",
-    "rate_cutoff": "2026-12-23",
-    "yield2": 4.86,
+    "spread_pp": 0.7650000000000002,
+    "as_of": "2026-12-24",
+    "rate_cutoff": "2026-12-24",
+    "yield2": 4.85,
     "funds": 4.14
   },
   "inflation": {
@@ -84,17 +84,13 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-24T14:17:53.197693+00:00",
+    "retrieved_at": "2026-12-25T14:14:36.393071+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-10-09",
-      "spread_pp": -1.3315000000000001
-    },
     {
       "date": "2024-10-10",
       "spread_pp": -1.288
@@ -2290,6 +2286,10 @@
     {
       "date": "2026-12-23",
       "spread_pp": 0.7675000000000002
+    },
+    {
+      "date": "2026-12-24",
+      "spread_pp": 0.7660000000000002
     }
   ],
   "reserves": {
@@ -2303,8 +2303,8 @@
     "name": "GoldPrice.com",
     "url": "https://www.goldprice.com/gold-price-history",
     "attribution": "Gold data: GoldPrice.com",
-    "latest_close": 3599.775,
-    "as_of": "2026-12-22"
+    "latest_close": 3625.635,
+    "as_of": "2026-12-23"
   },
   "sources": [
     {
@@ -2320,18 +2320,18 @@
       "retained": true
     },
     {
-      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-24",
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-25",
       "sha256": "24add320e4516e5e4f635a9e8526b860377198c08c288a327da0a78aaee4510c",
       "bytes": 211038,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2026-12-24T14:18:03.591967+00:00",
+      "retrieved_at": "2026-12-25T14:14:47.439916+00:00",
       "name": "DFF"
     },
     {
       "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
-      "sha256": "9da7e80db26129f33ef1744a8b63a95add266609dbb607c67abade48b72e40e7",
-      "bytes": 1008704,
+      "sha256": "492acec12689f75d5c7d638e34c9b8e84c199c907fe2c886a0e0720958c7cd04",
+      "bytes": 1010248,
       "sha256_scope": "Annual XML responses concatenated in ascending year order with newline separators",
       "components": [
         {
@@ -2348,20 +2348,20 @@
         },
         {
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-          "sha256": "9de997ef90f534ca44305eaf0df58f59e496d9595d8b703b986ea5ea4ab4bd30",
-          "bytes": 379177,
+          "sha256": "30bfdcd34953656835b0cf72fbd16035722f52b12dda36d2c40851dd8d3c0815",
+          "bytes": 380721,
           "https_client": "Python verified HTTPS"
         }
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_2YEAR",
-      "retrieved_at": "2026-12-24T14:18:03.471989+00:00",
+      "retrieved_at": "2026-12-25T14:14:47.451525+00:00",
       "name": "DGS2"
     },
     {
       "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
-      "sha256": "9da7e80db26129f33ef1744a8b63a95add266609dbb607c67abade48b72e40e7",
-      "bytes": 1008704,
+      "sha256": "492acec12689f75d5c7d638e34c9b8e84c199c907fe2c886a0e0720958c7cd04",
+      "bytes": 1010248,
       "sha256_scope": "Annual XML responses concatenated in ascending year order with newline separators",
       "components": [
         {
@@ -2378,20 +2378,20 @@
         },
         {
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-          "sha256": "9de997ef90f534ca44305eaf0df58f59e496d9595d8b703b986ea5ea4ab4bd30",
-          "bytes": 379177,
+          "sha256": "30bfdcd34953656835b0cf72fbd16035722f52b12dda36d2c40851dd8d3c0815",
+          "bytes": 380721,
           "https_client": "Python verified HTTPS"
         }
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_3MONTH",
-      "retrieved_at": "2026-12-24T14:18:03.519289+00:00",
+      "retrieved_at": "2026-12-25T14:14:47.416965+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "489ada9e603a894d04283d228a59b766cd9cdf200d2849c439303d7f1da9e199",
-      "bytes": 256821,
+      "sha256": "c101be391921d749c691397119e3b5bf53daf50a5d5366e86096e8632d3c408e",
+      "bytes": 256841,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2401,8 +2401,8 @@
       "provider_stated_licence": "CC BY 4.0",
       "units": "USD per troy ounce",
       "first_observation": "2015-01-02",
-      "latest_observation": "2026-12-22",
-      "observations": 3008,
+      "latest_observation": "2026-12-23",
+      "observations": 3009,
       "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
@@ -2417,5 +2417,5 @@
     "CPIAUCNS using retained public observations through 2026-11-01"
   ],
   "forward_start": "2026-11-29",
-  "forward_observations": 24
+  "forward_observations": 25
 }
