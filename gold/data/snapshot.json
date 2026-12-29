@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-28T17:11:32.167749+00:00",
+  "generated_at": "2026-12-29T15:23:24.929114+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -73,9 +73,9 @@
   "policy": {
     "status": "available",
     "score": 0,
-    "spread_pp": 0.7650000000000002,
-    "as_of": "2026-12-24",
-    "rate_cutoff": "2026-12-25",
+    "spread_pp": 0.7600000000000001,
+    "as_of": "2026-12-28",
+    "rate_cutoff": "2026-12-28",
     "yield2": 4.85,
     "funds": 4.14
   },
@@ -84,17 +84,13 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-28T17:11:32.167749+00:00",
+    "retrieved_at": "2026-12-29T15:23:24.929114+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-10-10",
-      "spread_pp": -1.288
-    },
     {
       "date": "2024-10-11",
       "spread_pp": -1.246
@@ -2290,6 +2286,10 @@
     {
       "date": "2026-12-24",
       "spread_pp": 0.7660000000000002
+    },
+    {
+      "date": "2026-12-28",
+      "spread_pp": 0.7650000000000002
     }
   ],
   "reserves": {
@@ -2320,18 +2320,18 @@
       "retained": true
     },
     {
-      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-28",
-      "sha256": "ff6d30ecf64eb76b53de16f0ef220627e0d03fca58e6b8b58ba2d9152e5e65c7",
-      "bytes": 211321,
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-29",
+      "sha256": "4a78ead1f0cadd801b7c0f55918a70492b1799ce6788206c924e1f6b2a0cb0e6",
+      "bytes": 211603,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2026-12-28T17:11:42.989873+00:00",
+      "retrieved_at": "2026-12-29T15:23:35.496194+00:00",
       "name": "DFF"
     },
     {
       "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
-      "sha256": "492acec12689f75d5c7d638e34c9b8e84c199c907fe2c886a0e0720958c7cd04",
-      "bytes": 1010248,
+      "sha256": "2a6e7649cb108a162e446b481bad6bc28c31b6709c9e81e8b8169c2603b09254",
+      "bytes": 1011792,
       "sha256_scope": "Annual XML responses concatenated in ascending year order with newline separators",
       "components": [
         {
@@ -2348,20 +2348,20 @@
         },
         {
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-          "sha256": "30bfdcd34953656835b0cf72fbd16035722f52b12dda36d2c40851dd8d3c0815",
-          "bytes": 380721,
+          "sha256": "89b6a9e1c780056d3626ce42b5aedb15ce5486322a81dd4e164bf8bfee800632",
+          "bytes": 382265,
           "https_client": "Python verified HTTPS"
         }
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_2YEAR",
-      "retrieved_at": "2026-12-28T17:11:42.773932+00:00",
+      "retrieved_at": "2026-12-29T15:23:35.410318+00:00",
       "name": "DGS2"
     },
     {
       "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
-      "sha256": "492acec12689f75d5c7d638e34c9b8e84c199c907fe2c886a0e0720958c7cd04",
-      "bytes": 1010248,
+      "sha256": "2a6e7649cb108a162e446b481bad6bc28c31b6709c9e81e8b8169c2603b09254",
+      "bytes": 1011792,
       "sha256_scope": "Annual XML responses concatenated in ascending year order with newline separators",
       "components": [
         {
@@ -2378,20 +2378,20 @@
         },
         {
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-          "sha256": "30bfdcd34953656835b0cf72fbd16035722f52b12dda36d2c40851dd8d3c0815",
-          "bytes": 380721,
+          "sha256": "89b6a9e1c780056d3626ce42b5aedb15ce5486322a81dd4e164bf8bfee800632",
+          "bytes": 382265,
           "https_client": "Python verified HTTPS"
         }
       ],
       "delivery": "US Treasury constant-maturity par yield",
       "field": "BC_3MONTH",
-      "retrieved_at": "2026-12-28T17:11:42.773007+00:00",
+      "retrieved_at": "2026-12-29T15:23:35.360591+00:00",
       "name": "DGS3MO"
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "6304d4d339571eefd27aa968b52427a287ffdf2d7030d30adfe8b2a6c4882a7c",
-      "bytes": 256901,
+      "sha256": "f21b67fe3693c3b383f4c36f560da935568baa6f9963b8143f526e7374fc8b2f",
+      "bytes": 256921,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2407,7 +2407,7 @@
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
       "excluded": {
-        "weekend_rows": 69,
+        "weekend_rows": 70,
         "open_or_future_rows": 0,
         "pre_2015_rows": 11748
       }
@@ -2417,5 +2417,5 @@
     "CPIAUCNS using retained public observations through 2026-11-01"
   ],
   "forward_start": "2026-11-29",
-  "forward_observations": 28
+  "forward_observations": 29
 }
