@@ -1,0 +1,38 @@
+{
+  "model_version": "gold-goldprice-v1",
+  "first_recorded_at": "2027-01-01T15:19:12.971592+00:00",
+  "decision": {
+    "as_of": "2026-12-30",
+    "weight": 0.0,
+    "cash_weight": 1.0,
+    "momentum6": {
+      "score": 0,
+      "excess_return": -0.1404238992877228,
+      "gold_return": -0.11999675610258198,
+      "cash_carry": 0.020427143185140828,
+      "start": "2026-06-30",
+      "end": "2026-12-30"
+    },
+    "momentum12": {
+      "score": 0,
+      "excess_return": -0.23169631111815192,
+      "gold_return": -0.19258322267503092,
+      "cash_carry": 0.039113088443121,
+      "start": "2025-12-30",
+      "end": "2026-12-30"
+    },
+    "momentum_score": 0.0,
+    "volatility": 0.2502514386136216,
+    "policy": {
+      "score": 0,
+      "spread_pp": 0.7530000000000001,
+      "as_of": "2026-12-29",
+      "rate_cutoff": "2026-12-29",
+      "yield2": 4.85,
+      "funds": 4.14
+    },
+    "risk_budget": 0.16,
+    "holding_month": "2027-01",
+    "reconstructed_at_launch": false
+  }
+}

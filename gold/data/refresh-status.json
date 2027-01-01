@@ -1,9 +1,11 @@
 {
-  "checked_at": "2026-12-31T14:51:52.835583+00:00",
+  "checked_at": "2027-01-01T15:19:12.971592+00:00",
   "gold_status": "available",
   "model_version": "gold-goldprice-v1",
   "policy_available": true,
   "warnings": [
-    "CPIAUCNS using retained public observations through 2026-11-01"
+    "CPIAUCNS using retained public observations through 2026-11-01",
+    "DGS3MO using retained public observations through 2026-12-30",
+    "DGS2 using retained public observations through 2026-12-30"
   ]
 }

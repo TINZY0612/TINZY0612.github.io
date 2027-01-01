@@ -1,70 +1,70 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2026-12-31T14:51:52.835583+00:00",
+  "generated_at": "2027-01-01T15:19:12.971592+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
-    "as_of": "2026-11-27",
+    "as_of": "2026-12-30",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.21541225775573225,
-      "gold_return": -0.19561703149191834,
-      "cash_carry": 0.019795226263813914,
-      "start": "2026-05-29",
-      "end": "2026-11-27"
+      "excess_return": -0.1404238992877228,
+      "gold_return": -0.11999675610258198,
+      "cash_carry": 0.020427143185140828,
+      "start": "2026-06-30",
+      "end": "2026-12-30"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.16691681034187977,
-      "gold_return": -0.12854177354123675,
-      "cash_carry": 0.038375036800643025,
-      "start": "2025-11-28",
-      "end": "2026-11-27"
+      "excess_return": -0.23169631111815192,
+      "gold_return": -0.19258322267503092,
+      "cash_carry": 0.039113088443121,
+      "start": "2025-12-30",
+      "end": "2026-12-30"
     },
     "momentum_score": 0.0,
-    "volatility": 0.2646204627652801,
+    "volatility": 0.2502514386136216,
     "policy": {
       "score": 0,
-      "spread_pp": 0.7855000000000001,
-      "as_of": "2026-11-25",
-      "rate_cutoff": "2026-11-26",
-      "yield2": 4.61,
-      "funds": 3.88
+      "spread_pp": 0.7530000000000001,
+      "as_of": "2026-12-29",
+      "rate_cutoff": "2026-12-29",
+      "yield2": 4.85,
+      "funds": 4.14
     },
     "risk_budget": 0.16,
-    "holding_month": "2026-12",
+    "holding_month": "2027-01",
     "reconstructed_at_launch": false
   },
   "preview": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.13841585874926698,
-      "gold_return": -0.11800480712380401,
-      "cash_carry": 0.020411051625462973,
-      "start": "2026-06-29",
-      "end": "2026-12-29"
+      "excess_return": -0.1404238992877228,
+      "gold_return": -0.11999675610258198,
+      "cash_carry": 0.020427143185140828,
+      "start": "2026-06-30",
+      "end": "2026-12-30"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.22219175756548182,
-      "gold_return": -0.18310026400433477,
-      "cash_carry": 0.03909149356114705,
-      "start": "2025-12-29",
-      "end": "2026-12-29"
+      "excess_return": -0.23169631111815192,
+      "gold_return": -0.19258322267503092,
+      "cash_carry": 0.039113088443121,
+      "start": "2025-12-30",
+      "end": "2026-12-30"
     },
     "momentum_score": 0.0,
-    "volatility": 0.25226499464092617,
+    "volatility": 0.2502514386136216,
     "policy": {
       "score": 0,
-      "spread_pp": 0.7600000000000001,
-      "as_of": "2026-12-28",
-      "rate_cutoff": "2026-12-28",
+      "spread_pp": 0.7530000000000001,
+      "as_of": "2026-12-29",
+      "rate_cutoff": "2026-12-29",
       "yield2": 4.85,
       "funds": 4.14
     },
@@ -75,7 +75,7 @@
     "score": 0,
     "spread_pp": 0.7400000000000002,
     "as_of": "2026-12-30",
-    "rate_cutoff": "2026-12-30",
+    "rate_cutoff": "2026-12-31",
     "yield2": 4.83,
     "funds": 4.14
   },
@@ -84,301 +84,13 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2026-12-31T14:51:52.835583+00:00",
+    "retrieved_at": "2027-01-01T15:19:12.971592+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
     "note": "Most recent reference month with all required comparison observations. No missing values are interpolated. Context only."
   },
   "policy_history": [
-    {
-      "date": "2024-10-16",
-      "spread_pp": -1.1575000000000002
-    },
-    {
-      "date": "2024-10-17",
-      "spread_pp": -1.1155000000000002
-    },
-    {
-      "date": "2024-10-18",
-      "spread_pp": -1.073
-    },
-    {
-      "date": "2024-10-21",
-      "spread_pp": -1.0550000000000002
-    },
-    {
-      "date": "2024-10-22",
-      "spread_pp": -1.0315
-    },
-    {
-      "date": "2024-10-23",
-      "spread_pp": -1.0085000000000002
-    },
-    {
-      "date": "2024-10-24",
-      "spread_pp": -0.9795
-    },
-    {
-      "date": "2024-10-25",
-      "spread_pp": -0.9525
-    },
-    {
-      "date": "2024-10-28",
-      "spread_pp": -0.9269999999999999
-    },
-    {
-      "date": "2024-10-29",
-      "spread_pp": -0.8985
-    },
-    {
-      "date": "2024-10-30",
-      "spread_pp": -0.876
-    },
-    {
-      "date": "2024-10-31",
-      "spread_pp": -0.8489999999999999
-    },
-    {
-      "date": "2024-11-01",
-      "spread_pp": -0.8225
-    },
-    {
-      "date": "2024-11-04",
-      "spread_pp": -0.7969999999999999
-    },
-    {
-      "date": "2024-11-05",
-      "spread_pp": -0.7849999999999999
-    },
-    {
-      "date": "2024-11-06",
-      "spread_pp": -0.7749999999999999
-    },
-    {
-      "date": "2024-11-07",
-      "spread_pp": -0.7605
-    },
-    {
-      "date": "2024-11-08",
-      "spread_pp": -0.7494999999999999
-    },
-    {
-      "date": "2024-11-12",
-      "spread_pp": -0.723
-    },
-    {
-      "date": "2024-11-13",
-      "spread_pp": -0.6910000000000001
-    },
-    {
-      "date": "2024-11-14",
-      "spread_pp": -0.6625
-    },
-    {
-      "date": "2024-11-15",
-      "spread_pp": -0.6295
-    },
-    {
-      "date": "2024-11-18",
-      "spread_pp": -0.5995000000000001
-    },
-    {
-      "date": "2024-11-19",
-      "spread_pp": -0.5700000000000001
-    },
-    {
-      "date": "2024-11-20",
-      "spread_pp": -0.5450000000000002
-    },
-    {
-      "date": "2024-11-21",
-      "spread_pp": -0.5185000000000001
-    },
-    {
-      "date": "2024-11-22",
-      "spread_pp": -0.49250000000000005
-    },
-    {
-      "date": "2024-11-25",
-      "spread_pp": -0.46500000000000014
-    },
-    {
-      "date": "2024-11-26",
-      "spread_pp": -0.4475000000000001
-    },
-    {
-      "date": "2024-11-27",
-      "spread_pp": -0.43050000000000016
-    },
-    {
-      "date": "2024-11-29",
-      "spread_pp": -0.41400000000000015
-    },
-    {
-      "date": "2024-12-02",
-      "spread_pp": -0.4025000000000002
-    },
-    {
-      "date": "2024-12-03",
-      "spread_pp": -0.3895000000000002
-    },
-    {
-      "date": "2024-12-04",
-      "spread_pp": -0.37900000000000017
-    },
-    {
-      "date": "2024-12-05",
-      "spread_pp": -0.36850000000000016
-    },
-    {
-      "date": "2024-12-06",
-      "spread_pp": -0.3580000000000002
-    },
-    {
-      "date": "2024-12-09",
-      "spread_pp": -0.3540000000000002
-    },
-    {
-      "date": "2024-12-10",
-      "spread_pp": -0.3455000000000002
-    },
-    {
-      "date": "2024-12-11",
-      "spread_pp": -0.35100000000000015
-    },
-    {
-      "date": "2024-12-12",
-      "spread_pp": -0.36050000000000015
-    },
-    {
-      "date": "2024-12-13",
-      "spread_pp": -0.3650000000000001
-    },
-    {
-      "date": "2024-12-16",
-      "spread_pp": -0.3695000000000001
-    },
-    {
-      "date": "2024-12-17",
-      "spread_pp": -0.3725000000000001
-    },
-    {
-      "date": "2024-12-18",
-      "spread_pp": -0.3745000000000001
-    },
-    {
-      "date": "2024-12-19",
-      "spread_pp": -0.3705000000000001
-    },
-    {
-      "date": "2024-12-20",
-      "spread_pp": -0.35750000000000004
-    },
-    {
-      "date": "2024-12-23",
-      "spread_pp": -0.3470000000000001
-    },
-    {
-      "date": "2024-12-24",
-      "spread_pp": -0.3380000000000001
-    },
-    {
-      "date": "2024-12-26",
-      "spread_pp": -0.32150000000000006
-    },
-    {
-      "date": "2024-12-27",
-      "spread_pp": -0.3045000000000001
-    },
-    {
-      "date": "2024-12-30",
-      "spread_pp": -0.28600000000000014
-    },
-    {
-      "date": "2024-12-31",
-      "spread_pp": -0.2680000000000001
-    },
-    {
-      "date": "2025-01-02",
-      "spread_pp": -0.2515000000000001
-    },
-    {
-      "date": "2025-01-03",
-      "spread_pp": -0.2350000000000001
-    },
-    {
-      "date": "2025-01-06",
-      "spread_pp": -0.21500000000000008
-    },
-    {
-      "date": "2025-01-07",
-      "spread_pp": -0.1960000000000001
-    },
-    {
-      "date": "2025-01-08",
-      "spread_pp": -0.17350000000000007
-    },
-    {
-      "date": "2025-01-09",
-      "spread_pp": -0.15350000000000005
-    },
-    {
-      "date": "2025-01-10",
-      "spread_pp": -0.1350000000000001
-    },
-    {
-      "date": "2025-01-13",
-      "spread_pp": -0.1100000000000001
-    },
-    {
-      "date": "2025-01-14",
-      "spread_pp": -0.08650000000000006
-    },
-    {
-      "date": "2025-01-15",
-      "spread_pp": -0.06800000000000006
-    },
-    {
-      "date": "2025-01-16",
-      "spread_pp": -0.05450000000000008
-    },
-    {
-      "date": "2025-01-17",
-      "spread_pp": -0.04300000000000006
-    },
-    {
-      "date": "2025-01-21",
-      "spread_pp": -0.034500000000000065
-    },
-    {
-      "date": "2025-01-22",
-      "spread_pp": -0.036000000000000074
-    },
-    {
-      "date": "2025-01-23",
-      "spread_pp": -0.03650000000000007
-    },
-    {
-      "date": "2025-01-24",
-      "spread_pp": -0.037000000000000054
-    },
-    {
-      "date": "2025-01-27",
-      "spread_pp": -0.038000000000000075
-    },
-    {
-      "date": "2025-01-28",
-      "spread_pp": -0.044500000000000074
-    },
-    {
-      "date": "2025-01-29",
-      "spread_pp": -0.05050000000000003
-    },
-    {
-      "date": "2025-01-30",
-      "spread_pp": -0.052000000000000046
-    },
     {
       "date": "2025-01-31",
       "spread_pp": -0.05550000000000006
@@ -2303,8 +2015,8 @@
     "name": "GoldPrice.com",
     "url": "https://www.goldprice.com/gold-price-history",
     "attribution": "Gold data: GoldPrice.com",
-    "latest_close": 3542.935,
-    "as_of": "2026-12-29"
+    "latest_close": 3526.635,
+    "as_of": "2026-12-30"
   },
   "sources": [
     {
@@ -2320,12 +2032,12 @@
       "retained": true
     },
     {
-      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-01-01&endDate=2026-12-31",
-      "sha256": "55f629322101c221dc92653c70b97d3e258cbcfb64535160c7be0b5ce7db5a6d",
-      "bytes": 212169,
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2025-01-01&endDate=2027-01-01",
+      "sha256": "b8209fd2596cba26d103f965a8c4f4f6f16be1e9f222f89422b20e874e306f6a",
+      "bytes": 141323,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2026-12-31T14:52:03.519643+00:00",
+      "retrieved_at": "2027-01-01T15:19:23.375089+00:00",
       "name": "DFF"
     },
     {
@@ -2353,10 +2065,13 @@
           "https_client": "Python verified HTTPS"
         }
       ],
-      "delivery": "US Treasury constant-maturity par yield",
+      "delivery": "Retained last-success observations",
       "field": "BC_2YEAR",
       "retrieved_at": "2026-12-31T14:52:03.687485+00:00",
-      "name": "DGS2"
+      "name": "DGS2",
+      "retained_delivery": "US Treasury constant-maturity par yield",
+      "latest_observation": "2026-12-30",
+      "retained": true
     },
     {
       "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed",
@@ -2383,15 +2098,18 @@
           "https_client": "Python verified HTTPS"
         }
       ],
-      "delivery": "US Treasury constant-maturity par yield",
+      "delivery": "Retained last-success observations",
       "field": "BC_3MONTH",
       "retrieved_at": "2026-12-31T14:52:03.690048+00:00",
-      "name": "DGS3MO"
+      "name": "DGS3MO",
+      "retained_delivery": "US Treasury constant-maturity par yield",
+      "latest_observation": "2026-12-30",
+      "retained": true
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "cc1ac733fa6e9326424f5c4f8a3a3f8a7f2f2ac70fdddfb15ddc64252497e56b",
-      "bytes": 256960,
+      "sha256": "eb5c7bdbd9e3616e705cefaedbf1ef82f1022244d1ec099a315d6bbdba932048",
+      "bytes": 256980,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2401,8 +2119,8 @@
       "provider_stated_licence": "CC BY 4.0",
       "units": "USD per troy ounce",
       "first_observation": "2015-01-02",
-      "latest_observation": "2026-12-29",
-      "observations": 3013,
+      "latest_observation": "2026-12-30",
+      "observations": 3014,
       "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
@@ -2414,8 +2132,10 @@
     }
   ],
   "warnings": [
-    "CPIAUCNS using retained public observations through 2026-11-01"
+    "CPIAUCNS using retained public observations through 2026-11-01",
+    "DGS3MO using retained public observations through 2026-12-30",
+    "DGS2 using retained public observations through 2026-12-30"
   ],
   "forward_start": "2026-11-29",
-  "forward_observations": 31
+  "forward_observations": 32
 }
