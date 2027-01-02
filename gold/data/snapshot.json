@@ -1,7 +1,7 @@
 {
   "schema": "ziyik.gold-monitor/v1",
   "model_version": "gold-goldprice-v1",
-  "generated_at": "2027-01-01T15:19:12.971592+00:00",
+  "generated_at": "2027-01-02T13:59:48.331229+00:00",
   "risk_budget": 0.16,
   "gold_status": "available",
   "official": {
@@ -39,33 +39,33 @@
     "reconstructed_at_launch": false
   },
   "preview": {
-    "as_of": "2026-12-30",
+    "as_of": "2027-01-01",
     "weight": 0.0,
     "cash_weight": 1.0,
     "momentum6": {
       "score": 0,
-      "excess_return": -0.1404238992877228,
-      "gold_return": -0.11999675610258198,
-      "cash_carry": 0.020427143185140828,
-      "start": "2026-06-30",
-      "end": "2026-12-30"
+      "excess_return": -0.1330817933301074,
+      "gold_return": -0.11251691281976228,
+      "cash_carry": 0.020564880510345107,
+      "start": "2026-07-01",
+      "end": "2027-01-01"
     },
     "momentum12": {
       "score": 0,
-      "excess_return": -0.23169631111815192,
-      "gold_return": -0.19258322267503092,
-      "cash_carry": 0.039113088443121,
+      "excess_return": -0.22016866163687132,
+      "gold_return": -0.18080727139521036,
+      "cash_carry": 0.039361390241660965,
       "start": "2025-12-30",
-      "end": "2026-12-30"
+      "end": "2027-01-01"
     },
     "momentum_score": 0.0,
-    "volatility": 0.2502514386136216,
+    "volatility": 0.24837904599521532,
     "policy": {
       "score": 0,
-      "spread_pp": 0.7530000000000001,
-      "as_of": "2026-12-29",
-      "rate_cutoff": "2026-12-29",
-      "yield2": 4.85,
+      "spread_pp": 0.7400000000000002,
+      "as_of": "2026-12-30",
+      "rate_cutoff": "2026-12-31",
+      "yield2": 4.83,
       "funds": 4.14
     },
     "risk_budget": 0.16
@@ -75,7 +75,7 @@
     "score": 0,
     "spread_pp": 0.7400000000000002,
     "as_of": "2026-12-30",
-    "rate_cutoff": "2026-12-31",
+    "rate_cutoff": "2027-01-01",
     "yield2": 4.83,
     "funds": 4.14
   },
@@ -84,7 +84,7 @@
     "reference_month": "2026-11",
     "annual_rate": 0.03677010508388823,
     "acceleration": -0.005716635307756235,
-    "retrieved_at": "2027-01-01T15:19:12.971592+00:00",
+    "retrieved_at": "2027-01-02T13:59:48.331229+00:00",
     "latest_index_reference": "2026-11",
     "latest_index": 336.04,
     "comparison_gap": false,
@@ -2015,8 +2015,8 @@
     "name": "GoldPrice.com",
     "url": "https://www.goldprice.com/gold-price-history",
     "attribution": "Gold data: GoldPrice.com",
-    "latest_close": 3526.635,
-    "as_of": "2026-12-30"
+    "latest_close": 3578.07,
+    "as_of": "2027-01-01"
   },
   "sources": [
     {
@@ -2032,12 +2032,12 @@
       "retained": true
     },
     {
-      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2025-01-01&endDate=2027-01-01",
+      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2025-01-01&endDate=2027-01-02",
       "sha256": "b8209fd2596cba26d103f965a8c4f4f6f16be1e9f222f89422b20e874e306f6a",
       "bytes": 141323,
       "https_client": "Python verified HTTPS",
       "delivery": "New York Fed EFFR, same effective-rate concept as DFF",
-      "retrieved_at": "2027-01-01T15:19:23.375089+00:00",
+      "retrieved_at": "2027-01-02T13:59:58.869514+00:00",
       "name": "DFF"
     },
     {
@@ -2108,8 +2108,8 @@
     },
     {
       "url": "https://www.goldprice.com/gold-price-history.csv",
-      "sha256": "eb5c7bdbd9e3616e705cefaedbf1ef82f1022244d1ec099a315d6bbdba932048",
-      "bytes": 256980,
+      "sha256": "5d8392dcf663ce4e5e4ff1551e670a8eec0bf5e8d8a3864a4507d70f2fd4b512",
+      "bytes": 257018,
       "https_client": "Python verified HTTPS",
       "name": "gold_daily",
       "source_id": "goldprice-metalsdev-daily",
@@ -2119,8 +2119,8 @@
       "provider_stated_licence": "CC BY 4.0",
       "units": "USD per troy ounce",
       "first_observation": "2015-01-02",
-      "latest_observation": "2026-12-30",
-      "observations": 3014,
+      "latest_observation": "2027-01-01",
+      "observations": 3016,
       "close_convention": "Provider date-labelled daily close. Exact fixing time is not disclosed.",
       "underlying_source": "Metals.dev for post-2014 rows, according to the provider history page.",
       "calendar": "Completed Monday-to-Friday date labels only. No interpolation or forward filling.",
@@ -2137,5 +2137,5 @@
     "DGS2 using retained public observations through 2026-12-30"
   ],
   "forward_start": "2026-11-29",
-  "forward_observations": 32
+  "forward_observations": 33
 }
